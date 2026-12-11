@@ -8,12 +8,50 @@
   "url": "https://raw.githubusercontent.com/grindinggear/poe2-skilltree-export/73854d1d3484e99dac5a4f82f3b6e0ab9ee45c18/data.json",
   "sha256": "765bcfa6f95d7361d8f0dbd820a38b32fe0a02ecf616bfbac75eba4b8e0f5966",
   "output": "data/tree.json",
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "retrievedOn": "2026-12-11",
-  "outputSha256": "e67328c50d395cc79385609772092175a27d9d2adf5574fea4e4903791a08d00",
+  "outputSha256": "fb7b73e0e8c97ee31cd81384cf33bb7f5c15d28cb9ca9f7faadaf9da024994ff",
   "license": "GGG intellectual property, official developer data export. No separate open-source license stated in the upstream repository.",
-  "validation": "SHA-256 pinned input, projected graph and route checked at ingestion and on load.",
+  "validation": "Input SHA-256 checked before projection. Every editorial route prefix checked against its projected graph. Offline tests check artifact digests, graph reachability, reciprocal edges and route allocation.",
   "regenerate": "node tools/data-importer/import-tree.mjs [path/to/official/data.json]",
-  "scope": "Default passive tree for Sorceress using regular passive points. Node positions and IDs are unchanged; other class origins and decorative mastery icons do not connect allocation paths. Excludes ascendancy trees, unlock-gated nodes, and non-tree anointments. No artwork imported.",
-  "route": "Exile Atlas editorial Arc leveling recommendation; not part of the official export."
+  "scope": "Default passive tree from Sorceress's shared Witch origin (54447), plus the separate Sorceress1 / Stormweaver graph (40721). Both origins are free and the exported class-to-Ascendancy edge is not an allocation path. IDs and positions are unchanged. Other class origins and decorative masteries do not connect allocations. Other Ascendancies, unlock-gated passives, non-tree anointments, special jewel connections and weapon-set-specific allocations are out of scope. No artwork imported.",
+  "routes": {
+    "file": "data/routes.json",
+    "sha256": "eabdf4a92e4056389d404e82b66c874722840ce55fea8c2f769029ed0d7c277a",
+    "source": "Exile Atlas editorial Arc leveling recommendations, separate from the GGG topology. legacy26 is the original recommendation from reviewed commit 27733ec; regular89 and stormweaver8 are the supplied 1.0.0 candidates.",
+    "verification": "All three routes are allocatable in order; no corrections to IDs or order were needed. No entries carry an extra node unlock, free-node, weapon-only or bonus-point flag in the pinned export. The regular routes require 5 and 24 generic attribute choices respectively. This verifies point type and connectivity, not affordability at a given level or build effectiveness.",
+    "migration": "The regular routes share 17 nodes and the first 5 steps. Step 6 changes from 29502 (Cast Speed) to 22314 (Elemental Damage); the union would cost 98 regular points. Keep original allocations and change guidance only when the player chooses to migrate.",
+    "stormweaverPairs": [
+      "64789 Mana Regeneration → 8867 Constant Gale",
+      "49759 Shock Chance → 2857 Strike Twice",
+      "12488 Remnant Range → 49189 Storm's Recollection",
+      "7246 Mana Regeneration → 39204 Force of Will, branching from Constant Gale. Incoming damage can draw Mana before Life, leaving less Mana for casts even as missing Mana strengthens Arcane Surge."
+    ]
+  },
+  "pointRules": {
+    "regular": "One regular point per level gained after level 1. Add manually confirmed quest-granted points spendable in the default tree, including Book of Specialisation rewards counted once, not again per weapon set. With Q confirmed quest points, an editorial target of P points requires level of at least P + 1 − Q unless the player manually reconciles the budget. For example, 89 points at level 65 would require 25 confirmed non-level points. Guide checkpoints and suggested levels do not imply earned points.",
+    "ascendancy": "Stormweaver must be chosen after a qualifying Ascension Trial. Confirm earned point pairs (2 per set, 8 maximum), not trial clears. The first pair is commonly earned in Act 2 Sekhemas and the second in Act 3 Chaos, but either trial can grant multiple sets and the acts do not gate the recommendation. Check in-game token eligibility and the awarded points for higher trials.",
+    "sources": [
+      {
+        "url": "https://www.poe2wiki.net/index.php?title=Passive_Skill_Tree&oldid=138090",
+        "confidence": "Community mechanics: level points, attribute choices and default-tree use of weapon-set quest rewards. Not evidence that all campaign rewards were claimed."
+      },
+      {
+        "url": "https://www.poe2wiki.net/index.php?title=Weapon_set&oldid=138015",
+        "confidence": "Community mechanics: allocation uses the same budget across default and specialized trees. Acts 5–6 reward details were still incomplete; no verified 1.0.0 campaign point total is enforced."
+      },
+      {
+        "url": "https://www.poe2wiki.net/index.php?title=Ascension_trials&oldid=135633",
+        "confidence": "Community source for earned pairs and alternate trials. Avoid relying on exact token levels; the source predates full release and contains inconsistent threshold details."
+      },
+      {
+        "url": "https://www.pathofexile.com/forum/view-thread/3755277",
+        "confidence": "Official Early Access evidence that seven- and ten-round Chaos trials can award up to four and six points respectively; not independent 1.0.0 verification of level gates."
+      },
+      {
+        "url": "https://pathofexile2.com/community/post/683",
+        "confidence": "Official 1.0.0 patch notes, not a complete table of campaign point rewards or trial unlock requirements. No in-game verification performed."
+      }
+    ]
+  }
 }

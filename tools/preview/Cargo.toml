@@ -6,4 +6,5 @@ publish = false
 
 [dependencies]
 atlas-storage = { path = "../../crates/atlas-storage" }
+atlas-import = { path = "../../crates/atlas-import" }
 serde_json = "1"

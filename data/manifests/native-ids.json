@@ -1,0 +1,42 @@
+{
+  "format": "GGG PoE2 Build version 1 (Experimental)",
+  "documentation": "https://www.pathofexile.com/developer/docs/game#buildplanner",
+  "gameVersion": "1.0.0",
+  "schemaVersion": 1,
+  "output": "data/native-ids.json",
+  "outputSha256": "d7f621e885b8e1f91218ce8adb1e368a5905b43895d3ef5bae3e70576ad94e01",
+  "projection": {
+    "path": "data/tree.json",
+    "sha256": "fb7b73e0e8c97ee31cd81384cf33bb7f5c15d28cb9ca9f7faadaf9da024994ff",
+    "manifest": "data/manifests/tree.json"
+  },
+  "sources": {
+    "passives": {
+      "publisher": "Grinding Gear Games",
+      "commit": "73854d1d3484e99dac5a4f82f3b6e0ab9ee45c18",
+      "url": "https://raw.githubusercontent.com/grindinggear/poe2-skilltree-export/73854d1d3484e99dac5a4f82f3b6e0ab9ee45c18/data.json",
+      "sha256": "765bcfa6f95d7361d8f0dbd820a38b32fe0a02ecf616bfbac75eba4b8e0f5966",
+      "use": "Exact PassiveSkills string IDs and ascendancy IDs. Only nodes allocatable in the existing Atlas projection receive a numeric node ID for comparison. Other identifiable nodes retain their names for reference only."
+    },
+    "gems": {
+      "publisher": "Path of Building Community (gem metadata credited to Grinding Gear Games)",
+      "release": "v0.25.0",
+      "commit": "9a094f80853e72e5ca4a71530363dd5ea478dcb0",
+      "url": "https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/9a094f80853e72e5ca4a71530363dd5ea478dcb0/src/Data/Gems.lua",
+      "sha256": "28649ca509d1356fc44be7c020611c09bd189e385e6908955ae92d8855cf5ff6",
+      "records": 971,
+      "use": "Exact BaseItemTypes gameId and English display name, with source role and nonzero tier; no fuzzy aliases, alternate PoB keys, item-granted or meta gems. This published community snapshot may not yet include all 1.0 changes (for example it has no Elemental Penetration record). GGG publishes no official gem table export."
+    },
+    "inventory": {
+      "officialExample": "https://www.pathofexile.com/developer/docs/game#buildplanner",
+      "communitySamples": "https://github.com/pine2D/poe2-tools/blob/eb1ef58ea826c5ca86c5d3e5b6a130d3a7ea78f7/docs/build-format.md",
+      "use": "Primary slots from the official example; Offhand1, Flask1 (x=0/1) and Charm1 (x=0/1/2) from documented export samples. No comparison for alternate weapon slots or unverified coordinates."
+    }
+  },
+  "regenerate": "node tools/data-importer/native-ids.mjs <official-tree.json> <Gems.lua> [output.json]",
+  "notes": [
+    "Content belongs to Grinding Gear Games. Only identifiers and English names are embedded, not upstream prose, art, code or game data tables. Confirm redistribution rights before a public release.",
+    "Experimental interval interpretation: inclusive endpoints; a scalar or one-element array opens at that level and ends at 100. Omitted intervals are 0–100. Weapon-set indexes are preserved verbatim when present, including index 0.",
+    "No runtime network or in-game verification. Unknown IDs and unsupported nodes/slots remain advisory; a recognized ID does not establish allocation or gem compatibility."
+  ]
+}

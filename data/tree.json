@@ -4682,5 +4682,30 @@
     {"id":65509,"name":"Armour Applies to Elemental Damage and Energy Shield Delay","stats":["+5% of Armour also applies to Elemental Damage","4% faster start of Energy Shield Recharge"],"x":-7237.17,"y":-3365.02,"kind":"small","links":[41384,51821],"allocatable":true},
     {"id":65523,"name":"Life on Kill","stats":["Recover 1% of maximum Life on Kill"],"x":-3538.25,"y":10904.9,"kind":"small","links":[33065,43834],"allocatable":true}
   ],
-  "route": [4739,18845,55807,6686,51184,29502,36302,22314,22821,3823,3242,59636,47307,2254,14666,9642,47555,39886,56935,57710,4456,4776,14363,61338,51968,51335]
+  "ascendancy": {
+    "start": 40721,
+    "nodes": [
+      {"id":2857,"name":"Strike Twice","stats":["Targets can be affected by two of your Shocks at the same time","25% less Magnitude of Shock you inflict"],"x":-4227.59,"y":-17208.1,"kind":"notable","links":[7998,49759],"allocatable":true},
+      {"id":7246,"name":"Mana Regeneration","stats":["12% increased Mana Regeneration Rate"],"x":-4884.09,"y":-16481.5,"kind":"small","links":[8867,39204],"allocatable":true},
+      {"id":7998,"name":"Shock Chance","stats":["20% increased chance to Shock"],"x":-3953.79,"y":-17307.8,"kind":"small","links":[2857,39640],"allocatable":true},
+      {"id":8867,"name":"Constant Gale","stats":["You have Arcane Surge"],"x":-4739.94,"y":-17019.5,"kind":"notable","links":[7246,64789],"allocatable":true},
+      {"id":12488,"name":"Remnant Range","stats":["Remnants can be collected from 25% further away"],"x":-3356.63,"y":-17721.9,"kind":"small","links":[40721,49189],"allocatable":true},
+      {"id":12882,"name":"Tempest Caller","stats":["Trigger Elemental Storm on Critical Hit with Spells","Grants Skill: <underline>{Elemental Storm}"],"x":-2876.25,"y":-17019.5,"kind":"notable","links":[25618,65413],"allocatable":true},
+      {"id":13673,"name":"Chill Duration","stats":["25% increased Chill Duration on Enemies"],"x":-3714.32,"y":-17553.4,"kind":"small","links":[40721,61985],"allocatable":true},
+      {"id":18849,"name":"Shaper of Winter","stats":["All Damage from Hits Contributes to Chill Magnitude"],"x":-3694.01,"y":-17128.5,"kind":"notable","links":[29398],"allocatable":true},
+      {"id":25618,"name":"Spell Critical Damage","stats":["20% increased Critical Spell Damage Bonus"],"x":-2732.09,"y":-16481.5,"kind":"small","links":[12882,38578],"allocatable":true},
+      {"id":29398,"name":"Chill Duration","stats":["25% increased Chill Duration on Enemies"],"x":-3662.4,"y":-17307.8,"kind":"small","links":[18849,61985],"allocatable":true},
+      {"id":38578,"name":"Multiplying Squalls","stats":["+2 to Limit for Elemental Skills"],"x":-2876.25,"y":-15943.5,"kind":"notable","links":[25618],"allocatable":true},
+      {"id":39204,"name":"Force of Will","stats":["20% of Damage is taken from Mana before Life","20% increased Effect of Arcane Surge on you per ten percent missing Mana"],"x":-4739.94,"y":-15943.5,"kind":"notable","links":[7246],"allocatable":true},
+      {"id":39640,"name":"Shaper of Storms","stats":["All Damage from Hits Contributes to Shock Chance"],"x":-3922.18,"y":-17128.5,"kind":"notable","links":[7998],"allocatable":true},
+      {"id":40721,"name":"Stormweaver","stats":[],"x":-3808.09,"y":-17801.5,"kind":"start","links":[12488,13673,44484,49759,64789,65413],"allocatable":false},
+      {"id":42522,"name":"Refracted Infusion","stats":["When collecting an Elemental Infusion, gain another different Elemental Infusion"],"x":-4699.87,"y":-17454.7,"kind":"notable","links":[44484],"allocatable":true},
+      {"id":44484,"name":"Remnant Range","stats":["Remnants can be collected from 25% further away"],"x":-4259.56,"y":-17721.9,"kind":"small","links":[40721,42522],"allocatable":true},
+      {"id":49189,"name":"Storm's Recollection","stats":["Remnants can be collected from 50% further away","Remnants you create reappear once, 3 seconds after being collected"],"x":-2916.32,"y":-17454.7,"kind":"notable","links":[12488],"allocatable":true},
+      {"id":49759,"name":"Shock Chance","stats":["20% increased chance to Shock"],"x":-3901.87,"y":-17553.4,"kind":"small","links":[2857,40721],"allocatable":true},
+      {"id":61985,"name":"Heavy Snows","stats":["Targets can be affected by two of your Chills at the same time","Your Chills can Slow targets by up to a maximum of 35%","25% less Magnitude of Chill you inflict"],"x":-3388.59,"y":-17208.1,"kind":"notable","links":[13673,29398],"allocatable":true},
+      {"id":64789,"name":"Mana Regeneration","stats":["12% increased Mana Regeneration Rate"],"x":-4176.11,"y":-17492.6,"kind":"small","links":[8867,40721],"allocatable":true},
+      {"id":65413,"name":"Spell Critical Damage","stats":["20% increased Critical Spell Damage Bonus"],"x":-3440.08,"y":-17492.6,"kind":"small","links":[12882,40721],"allocatable":true}
+    ]
+  }
 }

@@ -1,0 +1,52 @@
+{
+  "version": "1.0.0",
+  "file": "crates/atlas-import/src/item.rs",
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-11",
+  "license": "Format and slot mapping are original code. Item names and text belong to Grinding Gear Games; the tests include short clipboard examples for interoperability.",
+  "confidence": "Reference-checked against published class names and player clipboard samples; not tested in the game client.",
+  "sources": [
+    {
+      "title": "Grinding Gear Games — Full Release Item Filter Information",
+      "url": "https://pathofexile2.com/news/1420",
+      "use": "1.0 class labels for swords, daggers, traps, foci and the three split shield classes; earlier Shields and Bucklers labels are accepted."
+    },
+    {
+      "title": "Path of Exile 2 Wiki — Weapons, Off Hand and Dual wielding",
+      "records": [
+        "https://www.poe2wiki.net/wiki/Weapon",
+        "https://www.poe2wiki.net/index.php?title=Off_Hand&oldid=112497",
+        "https://www.poe2wiki.net/index.php?title=Dual_wielding&oldid=137586"
+      ],
+      "use": "Main-hand and off-hand class candidates, including sceptres, ordinary weapon handedness and the restrictions on dual wielding."
+    },
+    {
+      "title": "Mobalytics — Flasks Explained",
+      "url": "https://mobalytics.gg/poe-2/guides/flasks",
+      "use": "Life flasks occupy the first flask slot; mana flasks occupy the second."
+    },
+    {
+      "title": "GGG forum — Question: Copy Items Ingame via. CTRL + C",
+      "url": "https://www.pathofexile.com/forum/view-thread/3753678#p26069122",
+      "use": "Authentic copied Wrath Eye ring regression fixture, including catalyst quality and inline requirements."
+    },
+    {
+      "title": "GGG forum — Advanced Item Copy Missing Modifier Tags",
+      "url": "https://www.pathofexile.com/forum/view-thread/3888821#p26482867",
+      "use": "Basic and advanced copy examples illustrate exact modifier tags, ranges and headers; do not infer omitted tags."
+    },
+    {
+      "title": "Path-of-Tools — PoE2 clipboard fixtures",
+      "records": [
+        "https://github.com/Path-of-Tools/poe-item-parser/blob/main/__tests__/fixtures/6.ts",
+        "https://github.com/Path-of-Tools/poe-item-parser/blob/main/__tests__/fixtures/13.ts"
+      ],
+      "use": "Unique flavour and corruption footer placement; legacy multiline requirements, sockets, rune modifiers and mirrored flag. No parser code imported."
+    }
+  ],
+  "limitations": [
+    "English Path of Exile 2 copied equipment only. Jewels, gems, currency and other items outside the tracked slots are not supported.",
+    "Candidates describe ordinary per-item placement only. As a clipboard record, it cannot validate weapon pairings, weapon sets, passive or unique exceptions, attribute requirements, or belt charm capacity.",
+    "An affixed magic name without a separate base line does not identify a base reliably. No modifier, property or requirement is evaluated numerically; raw item text remains authoritative."
+  ]
+}

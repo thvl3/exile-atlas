@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Catalog, Passive } from '../contract';
-import { canRefund, centerCamera, createAtlas, fitCamera, nextRoutePoint, nodeState, pickNode,
+import { canRefund, centerCamera, createAtlas, fitCamera, nodeState, pickNode,
   searchNodes, worldPoint, zoomCamera } from './model';
 
 const passives: Passive[] = [
@@ -27,12 +27,6 @@ describe('passive atlas interactions', () => {
     expect(searchNodes(atlas, '  ')).toEqual([]);
   });
 
-  it('moves the next recommendation past already marked points without skipping an earlier gap', () => {
-    expect(nextRoutePoint(catalog.route, new Set([30]))).toBe(0);
-    expect(nextRoutePoint(catalog.route, new Set([20, 40]))).toBe(1);
-    expect(nextRoutePoint(catalog.route, new Set([20, 30, 40]))).toBe(-1);
-  });
-
   it('distinguishes origin, connected, locked and decorative passives as allocation changes', () => {
     const empty = new Set<number>();
     expect(nodeState(atlas, mapNode(10), empty)).toBe('origin');
@@ -43,10 +37,18 @@ describe('passive atlas interactions', () => {
   });
 
   it('does not offer a refund that severs the allocated path, but accepts alternate connections', () => {
-    const allocated = new Set([20, 30, 40]);
+    const allocated = [20, 30, 40];
     expect(canRefund(atlas, 20, allocated)).toBe(false);
     expect(canRefund(atlas, 30, allocated)).toBe(true);
     expect(canRefund(atlas, 10, allocated)).toBe(false);
+  });
+
+  it('blocks a refund when the alternate connection was allocated after the node it would support', () => {
+    const branch = createAtlas({ ...catalog, nodes: catalog.nodes.map(node =>
+      node.id === 10 ? { ...node, links: [20, 40] } :
+      node.id === 40 ? { ...node, links: [...node.links, 10] } : node) });
+    expect(canRefund(branch, 20, [20, 30, 40])).toBe(false);
+    expect(canRefund(branch, 20, [20, 40, 30])).toBe(true);
   });
 
   it('keeps the same node under the cursor as the user zooms after panning', () => {

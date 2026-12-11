@@ -2,102 +2,139 @@
   "version": "1.0.0",
   "build": "Arc Stormweaver",
   "file": "data/guide.json",
-  "schemaVersion": 1,
+  "schemaVersion": 2,
+  "guideVersion": 2,
   "retrievedOn": "2026-12-11",
-  "sha256": "565e701b96ea897b0f364f8add8c2a4cb2ddc09c7688a659afc2d2a84f2d2490",
-  "license": "Original guide prose. Underlying game data belongs to Grinding Gear Games; no upstream artwork or articles bundled.",
-  "validation": "Editorial source cross-check and Rust schema validation, not in-game verification.",
+  "sha256": "93758cb593dd116dc58e74bf5e784c755bbda98e425afecfd1af8a746361e176",
+  "legacy": {
+    "file": "data/guide-legacy.json",
+    "guideVersion": 1,
+    "sha256": "565e701b96ea897b0f364f8add8c2a4cb2ddc09c7688a659afc2d2a84f2d2490",
+    "use": "Unchanged historical guide for existing saves. Matching checklist objectives keep their original stage:index keys even when moved; retired objectives are not repurposed. The old Tempest Caller advice is legacy only, not the second pair in the new route."
+  },
+  "license": "Original Exile Atlas guide prose. Underlying game data belongs to Grinding Gear Games; no upstream artwork, articles, or text dumps bundled.",
+  "validation": "Editorial cross-check against 1.0.0 sources and the pinned export, with data integrity tests. No in-game validation.",
   "sources": [
     {
       "title": "Grinding Gear Games — Content Update 1.0.0",
       "url": "https://pathofexile2.com/news/683",
-      "use": "Primary source for Arc's Lightning Infusion bonus, Orb of Storms moving to tier 5, automatic collection from Orb of Storms and Frost Bomb, Tempest Caller's Elemental Storm changes, support changes, and the replacement of Interludes by Acts 5 and 6. Patch notes take precedence over older guides."
+      "version": "1.0.0",
+      "confidence": "Primary source for published changes; not a complete mechanic or tooltip reference.",
+      "use": "100% more damage when Arc is Lightning Infused, Orb of Storms moving to tier 5, Snap moving to tier 3 and losing its cooldown, automatic Infusion collection from Orb of Storms and Frost Bomb, Elemental Penetration consolidation, and Acts 5 and 6 replacing Interludes."
     },
     {
-      "title": "PoE2DB — skill and item records",
-      "url": "https://poe2db.tw/us/",
+      "title": "Grinding Gear Games — Passive Skill Tree Export",
+      "url": "https://github.com/grindinggear/poe2-skilltree-export/tree/73854d1d3484e99dac5a4f82f3b6e0ab9ee45c18",
+      "version": "1.0.0",
+      "confidence": "Primary source for node identity, links and printed stats; not a trial reward or build effectiveness test.",
+      "use": "The pinned tree manifest and the supplied route fixture provide the regular checkpoint range, Patient Barrier's recharge tradeoff and the four legal Stormweaver pairs. Recommendations are editorial and independent of the export version."
+    },
+    {
+      "title": "PoE2DB — Skill, Spirit, item and currency records",
+      "url": "https://poe2db.tw/us/Gem",
+      "version": "1.0.0 cross-check on retrieval date; live records are not immutable",
+      "confidence": "Secondary tooltip records. Prefer the GGG patch for changes and use actual in-game requirements if tooltips disagree.",
       "records": [
         "https://poe2db.tw/us/Spark",
         "https://poe2db.tw/us/Frost_Bomb",
         "https://poe2db.tw/us/Flame_Wall",
-        "https://poe2db.tw/us/Voltaic_Staff",
-        "https://poe2db.tw/us/Lightning_Bolt",
         "https://poe2db.tw/us/Mana_Remnants",
         "https://poe2db.tw/us/Arc",
         "https://poe2db.tw/us/Orb_of_Storms",
         "https://poe2db.tw/us/Elemental_Weakness",
         "https://poe2db.tw/us/Mana_Tempest",
         "https://poe2db.tw/us/Siphon_Elements",
+        "https://poe2db.tw/us/Snap",
+        "https://poe2db.tw/us/Archmage",
+        "https://poe2db.tw/us/Voltaic_Staff",
+        "https://poe2db.tw/us/Lightning_Bolt",
+        "https://poe2db.tw/us/Chiming_Staff",
+        "https://poe2db.tw/us/Sigil_of_Power",
         "https://poe2db.tw/us/Stormweaver",
-        "https://poe2db.tw/us/Lesser_Jewellers_Orb"
+        "https://poe2db.tw/us/Lesser_Jewellers_Orb",
+        "https://poe2db.tw/us/Greater_Jewellers_Orb",
+        "https://poe2db.tw/us/Perfect_Jewellers_Orb",
+        "https://poe2db.tw/us/Gemcutters_Prism"
       ],
-      "use": "Skill acquisition tiers, minimum character level and Intelligence, reservation, active and item-granted effects, ascendancy notables and the third support socket."
+      "use": "Acquisition tiers, minimum character level, Intelligence, reservations, exposure and curse target-level limits, what weapon bases grant skills, and socket and quality currency. Arc's six additional infused chains come from the gem record; damage multiplier comes from GGG. No live damage breakpoints are inferred."
     },
     {
       "title": "PoE2DB — Uncut Support Gems and individual support records",
       "url": "https://poe2db.tw/us/Uncut_Support_Gems",
+      "version": "1.0.0 cross-check on retrieval date; live records are not immutable",
+      "confidence": "Secondary reference for tier, surcharge, category, effect and eligibility; curated pairs are not a complete support database.",
       "records": [
         "https://poe2db.tw/us/Pierce_I",
         "https://poe2db.tw/us/Rapid_Casting_I",
+        "https://poe2db.tw/us/Rapid_Casting_II",
         "https://poe2db.tw/us/Zenith_I",
+        "https://poe2db.tw/us/Zenith_II",
         "https://poe2db.tw/us/Magnified_Area_I",
+        "https://poe2db.tw/us/Magnified_Area_II",
         "https://poe2db.tw/us/Prolonged_Duration_I",
+        "https://poe2db.tw/us/Prolonged_Duration_II",
         "https://poe2db.tw/us/Overabundance_I",
+        "https://poe2db.tw/us/Overabundance_II",
         "https://poe2db.tw/us/Unleash",
+        "https://poe2db.tw/us/Efficiency_I",
+        "https://poe2db.tw/us/Efficiency_II",
+        "https://poe2db.tw/us/Considered_Casting",
         "https://poe2db.tw/us/Potent_Exposure",
         "https://poe2db.tw/us/Elemental_Penetration",
         "https://poe2db.tw/us/Harmonic_Remnants_I",
-        "https://poe2db.tw/us/Abundant_Remnants_I"
+        "https://poe2db.tw/us/Abundant_Remnants_I",
+        "https://poe2db.tw/us/Cursed_Ground",
+        "https://poe2db.tw/us/Heightened_Curse",
+        "https://poe2db.tw/us/Cooldown_Recovery_II",
+        "https://poe2db.tw/us/Lightning_Mastery"
       ],
-      "use": "Support tiers, attribute requirements, effects and supported skills. Pairings in the catalog are a curated subset, not a list of every legal pairing."
+      "use": "Uncut tiers and +5 attribute surcharges. The uncut's item level is not a character requirement. Old compatible pairs are retained for saved plans; additional suggested pairs use the individual active skill and support records."
     },
     {
-      "title": "PoE2DB — Act 1 and Act 2 quest records",
-      "url": "https://poe2db.tw/us/Act_1",
-      "records": ["https://poe2db.tw/us/Act_2"],
-      "use": "Uncut Skill Gem rewards from Leitis, Earning Passage and the Act 2 Trail of Corruption."
-    },
-    {
-      "title": "Path of Exile GG — 1.0 campaign walkthroughs",
+      "title": "Path of Exile GG — Six-act 1.0 walkthroughs",
       "url": "https://pathofexile.gg/campaign/",
+      "version": "1.0 launch editorial walkthroughs",
+      "confidence": "Secondary campaign cross-check, not independent in-game verification by this project.",
       "records": [
         "https://pathofexile.gg/path-of-exile-2-act-1-walkthrough",
-        "https://pathofexile.gg/path-of-exile-2-act-2-walkthrough/",
-        "https://pathofexile.gg/path-of-exile-2-act-3-walkthrough/",
-        "https://pathofexile.gg/path-of-exile-2-act-5-walkthrough/",
-        "https://pathofexile.gg/path-of-exile-2-act-6-walkthrough/"
+        "https://pathofexile.gg/path-of-exile-2-act-2-walkthrough",
+        "https://pathofexile.gg/path-of-exile-2-act-3-walkthrough",
+        "https://pathofexile.gg/path-of-exile-2-act-4-walkthrough",
+        "https://pathofexile.gg/path-of-exile-2-act-5-walkthrough",
+        "https://pathofexile.gg/path-of-exile-2-act-6-walkthrough",
+        "https://poe2db.tw/us/Act_1",
+        "https://poe2db.tw/us/Act_2",
+        "https://www.poe2wiki.net/wiki/Reaching_Clearfell",
+        "https://conquestcapped.com/guides/path-of-exile-2/permanent-stats/",
+        "https://www.poe2wiki.net/wiki/Passive_skill",
+        "https://waypost.gg/poe-2/ascend"
       ],
-      "use": "Sources for early gems, campaign Spirit rewards, trial access, and the Act 6 route to the Ziggurat Refuge."
+      "use": "Starter and quest uncut rewards, 30/30/40 Spirit rewards, act locations, quest books, level-up points, trial sequence and first-map access. The first two trials are usual opportunities, not mandatory stage events. Later trials must advertise a new reward in game."
     },
     {
-      "title": "P4wnyhof — 1.0 Storm Sorceress (work in progress)",
+      "title": "Build cross-references — 1.0 Storm Sorceress, Sorceress leveling and older Arc rotation",
       "url": "https://mobalytics.gg/poe-2/profile/p4wnyhof/builds/1-0-storm-sorceress",
-      "use": "Spark through Flame Wall, the shift to Arc, complementary Exposure and curse setup, and practical Orb of Storms support combinations. This route does not require the guide's chaos or fire leveling package."
-    },
-    {
-      "title": "ConquestCapped — 1.0 Sorceress leveling, Spark Stormweaver and endgame guides",
-      "url": "https://conquestcapped.com/guides/path-of-exile-2/sorceress-leveling/",
+      "version": "1.0 builds and pre-1.0 rotation reference",
+      "confidence": "Editorial suggestions, not requirements, measured performance or verified best-in-slot advice.",
       "records": [
-        "https://conquestcapped.com/guides/path-of-exile-2/spark-comet-stormweaver-build/",
-        "https://conquestcapped.com/guides/path-of-exile-2/endgame/"
+        "https://conquestcapped.com/guides/path-of-exile-2/sorceress-leveling/",
+        "https://conquestcapped.com/guides/path-of-exile-2/endgame/",
+        "https://www.poe-vault.com/poe2/sorceress/stormweaver/arc-leveling-guide"
       ],
-      "use": "1.0 Arc and Orb of Storms timing, Mana Tempest use, the Constant Gale option, and first-map defence and Waystone targets."
-    },
-    {
-      "title": "CFNBoost — 1.0 Sorceress build guide",
-      "url": "https://cfnboost.com/blog/path-of-exile-2/guides/poe-2-sorceress-build-guide",
-      "use": "Contemporary Arc and Orb of Storms starter plan and Stormweaver notable descriptions; the source describes the build as a plan, not a tested meta build."
-    },
-    {
-      "title": "Lexyu — Arc Sorceress or Witch Leveling Build",
-      "url": "https://www.poe-vault.com/poe2/sorceress/stormweaver/arc-leveling-guide",
-      "use": "Cross-reference for the Sorceress's starting Spark and the Arc/Orb of Storms loop. This predates 1.0: its Orb tier, infused Arc multiplier and Interlude progression are not used."
+      "use": "Spark through Flame Wall, Arc near Orb of Storms, Exposure and curse build-up, and gearing/sustain ideas. Older Orb tier, infused Arc multiplier and Interlude progression are superseded by the patch."
     }
   ],
+  "reconciliation": [
+    "Split Act 1 before and after Freythorn and at the Arc/Orb unlock; checkpoints are 5, 12, 16, then 39, 56, 69, 81 and 89. They are not act gates. At level 14 even point 16 needs three extra points beyond level-ups, so both two-point Act 1 rewards are needed at that level. At level 31 with the eight documented rewards from Acts 1–2, the budget is 38; at level 53 with the sixteen documented rewards from Acts 1–4, it is 68. The six walkthroughs document 22 points through Act 6, not the 24 found in pre-1.0 Interlude checklists. At level 65 with those 22 documented points the budget is 86. Use confirmed earned points rather than assuming either count is a universal cap or inferring rewards from stages.",
+    "Orb and Arc both require a level V or higher uncut to cut; Snap starts at tier III and is optional. A level IV uncut can still improve an earlier gem. Frost Bomb applies Exposure only within its level limit, and Elemental Weakness has a target-level limit too: their gem levels matter even though they are not primary damage gems.",
+    "The live guide keeps Efficiency I on Arc in the Act 3 baseline. Testing Zenith II instead is conditional on Mana, and it is an optional fourth link when the player keeps Efficiency. Efficiency is Strength, Overabundance and Cooldown Recovery are Dexterity. Rank II is not necessarily tier II: Zenith II and Prolonged Duration II are tier III; Efficiency II, Rapid Casting II, Overabundance II and Cooldown Recovery II are tier IV.",
+    "An Act 2 Lesser Jeweller's Orb is not guaranteed by the route; Sandswept Marsh in Act 3 is a documented source. Keep a working link setup until currency or attributes allow upgrades. When one support category has multiple ranks, replace the old rank rather than filling another socket with it. Considered Casting raises cost and slows casts; Heightened Curse and Cooldown Recovery II also increase cost.",
+    "The second pair is Shock Chance → Strike Twice, not the legacy Tempest Caller. The fourth pair branches from Constant Gale and ends at Force of Will. It can consume Mana needed for casting; no unverified minimum-Mana breakpoint or trial-item level threshold is used.",
+    "Lightning Bolt and Sigil of Power are optional gear-granted skills, not gems. Archmage and Snap are catalogued for optional manual use, not in automatic loadout targets. Archmage needs 100 Spirit and changes Mana costs; compare sustained casts rather than assuming it is an upgrade."
+  ],
   "limitations": [
-    "This is an original, reference-checked route through the first Waystones, not a live-tested, speedrun, or best-in-slot guide. It does not calculate damage, gear or mana breakpoints.",
-    "Stage levels are suggested markers; a gem's listed requirements are for its lowest tier. Uncuts, support sockets, attributes and Spirit may be obtained at different times, and higher gem levels can raise requirements. Ascendancy and Atlas access are campaign milestones rather than fixed character-level gates.",
-    "Skill lists name actual skill or Spirit gems. Voltaic Staff is optional gear, Lightning Bolt and Elemental Storm are granted skills, and Lightning Infusions are a resource: they are explained in prose rather than listed as socketable gems.",
-    "The catalog only records selected, documented support-to-gem pairings. It does not validate a complete socket setup, duplicate categories, attribute totals or extra reservation. Later balance changes and hotfixes are outside this 1.0.0 snapshot."
+    "No game client was used to test this guide. Rotations, socket priorities and gear are editorial advice; cap targets, uncuts, and defensive or Mana breakpoints are not guaranteed by reaching a stage.",
+    "Loadouts show the complete target carried forward, not a mandatory reset. Requirements use minimum gem levels, not gear assumptions or unverified higher-level breakpoints. Inspect the game tooltip before levelling any gem.",
+    "Links cover a curated subset, including legacy pairs. Granted-skill sockets, complete weapon-set legality, hotfixes after the snapshot and combat effectiveness are not modelled by the guide."
   ]
 }

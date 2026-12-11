@@ -1,68 +1,140 @@
 import { useState } from 'react';
-import {
-  ArrowRight, BookOpen, Check, ChevronLeft, ChevronRight, CircleDot, Compass,
-  Gem as GemIcon, ListChecks, Minus, Plus, Route, Sparkles, Zap,
-} from 'lucide-react';
-import type { Gem, Stage, Workspace } from '../contract';
+import { ArrowRight, Check, ChevronLeft, ChevronRight, Compass, ListChecks, Zap } from 'lucide-react';
+import type { Catalog, Progress, Stage, Workspace } from '../contract';
+import { GemArt } from '../GemArt';
+import { usePreferences } from '../shell/preferences';
 import './planner.css';
+import './gem-sockets.css';
 
-function ordinal(index: number) {
-  return String(index + 1).padStart(2, '0');
-}
+export { Companion } from './Companion';
+export { Skills } from './Skills';
 
-function objectiveKey(stage: number, objective: number) {
-  return `${stage}:${objective}`;
-}
-
-function ObjectiveList({ stage, progress, update, busy }: Workspace & { stage: Stage }) {
+function StageObjectives({ stage, index, preview, progress, update, busy }: Workspace & {
+  stage: Stage; index: number; preview: boolean;
+}) {
+  const objectives = stage.objectives.map((label, position) => {
+    const id = stage.objectiveIds?.[position] ?? `${index}:${position}`;
+    return { label, id, checked: progress.checked.includes(id) };
+  });
+  const count = objectives.filter((objective) => objective.checked).length;
   return (
-    <ul className="planner-objectives">
-      {stage.objectives.map((objective, index) => {
-        const key = objectiveKey(progress.stage, index);
-        const checked = progress.checked.includes(key);
-        return (
-          <li key={key}>
-            <label className="planner-objective">
-              <input
-                type="checkbox"
-                checked={checked}
-                disabled={busy}
-                onChange={() => update({
-                  checked: checked ? progress.checked.filter((entry) => entry !== key) : [...progress.checked, key],
-                })}
-              />
-              <span className="planner-checkbox" aria-hidden="true"><Check size={12} strokeWidth={2.5} /></span>
-              <span>{objective}</span>
-            </label>
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
-
-function ObjectiveHeading({ stage, progress }: Pick<Workspace, 'progress'> & { stage: Stage }) {
-  const count = stage.objectives.reduce((sum, _, index) => (
-    sum + Number(progress.checked.includes(objectiveKey(progress.stage, index)))
-  ), 0);
-  return (
-    <>
+    <section className="planner-panel planner-checklist lens">
       <div className="planner-section-heading">
         <h2><ListChecks size={16} /> Objectives</h2>
-        <span className="planner-metric">{count} / {stage.objectives.length} complete</span>
+        <span className="planner-metric">{count} / {objectives.length} complete</span>
       </div>
-      <progress aria-label="Stage objectives completed" value={count} max={stage.objectives.length || 1} />
-    </>
+      {objectives.length ? (
+        <>
+          <progress aria-label="Stage objectives completed" value={count} max={objectives.length} />
+          <ul className="planner-objectives">
+            {objectives.map(({ label, id, checked }) => (
+              <li key={id}>
+                <label className="planner-objective">
+                  <input
+                    type="checkbox" checked={checked} disabled={preview || busy}
+                    onChange={() => update({
+                      checked: checked ? progress.checked.filter((entry) => entry !== id) : [...progress.checked, id],
+                    })}
+                  />
+                  <span className="planner-checkbox" aria-hidden="true"><Check size={12} strokeWidth={2.5} /></span>
+                  <span>{label}</span>
+                </label>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : <p className="planner-empty">No objectives for this stage.</p>}
+    </section>
   );
 }
 
-function compatibleSupports(gems: Gem[], active: string) {
-  return gems.filter((gem) => gem.support && gem.compatible.includes(active));
+function stageLoadout(stages: Stage[], index: number) {
+  for (let i = index; i >= 0; i--) {
+    const links = stages[i].loadout;
+    if (links?.length) return links;
+  }
+  return undefined;
+}
+
+function StageLoadout({ catalog, index, progress }: { catalog: Catalog; index: number; progress: Workspace['progress'] }) {
+  const loadout = stageLoadout(catalog.stages, index);
+  const targets = loadout ?? catalog.stages[index].skills.map((name) => ({ name, supports: [] }));
+  const extras = progress.skills.filter((skill) => !targets.some((target) => target.name === skill.name));
+  if (!targets.length && !extras.length) return null;
+
+  return (
+    <section className="planner-panel planner-priorities lens">
+      <div className="planner-section-heading"><h2><Zap size={16} /> {loadout ? 'Target loadout' : 'Skill priorities'}</h2></div>
+      {loadout && <p className="planner-empty">Links are in priority order. Keep using your current setup until you can make the changes in game.</p>}
+      <ul className="planner-priority-list">
+        {targets.map(({ name, supports }) => {
+          const tracked = progress.skills.find((skill) => skill.name === name);
+          const level = progress.inventory?.levels[name];
+          const capacity = progress.inventory?.sockets[name];
+          const outside = loadout ? tracked?.supports.filter((support) => !supports.includes(support)) ?? [] : [];
+          return (
+            <li key={name}>
+              <div className="planner-priority-title">
+                <span className="planner-gem-icon" aria-hidden="true"><GemArt name={name} size={34} /></span>
+                <div>
+                  <strong>{name}</strong>
+                  <span>{tracked ? `Tracked${level ? ` · Gem level ${level}` : ''} · ${tracked.supports.length} / ${capacity ?? '?'} support sockets` : 'Not tracked'}</span>
+                </div>
+              </div>
+              {supports.length > 0 && (
+                <ol className="planner-link-list" aria-label={`Target links for ${name}`}>
+                  {supports.map((support) => {
+                    const linked = tracked?.supports.includes(support);
+                    const elsewhere = linked ? [] : progress.skills.filter((skill) => skill.supports.includes(support)).map((skill) => skill.name);
+                    return (
+                      <li key={support} data-linked={linked || undefined}>
+                        <div className="planner-target-link">
+                          <span className="planner-gem-icon" aria-hidden="true"><GemArt name={support} size={24} /></span>
+                          <div>
+                            <strong>{support}</strong>
+                            <span>{linked ? 'Linked' : elsewhere.length ? `Linked to ${elsewhere.join(', ')}` : 'Not linked'}</span>
+                          </div>
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ol>
+              )}
+              {outside.length > 0 && <p className="planner-detail">Other tracked links: {outside.join(', ')}.</p>}
+            </li>
+          );
+        })}
+      </ul>
+      {extras.length > 0 && (
+        <p className="planner-detail">Also tracked: {extras.map(({ name, supports }) => [name, ...supports].join(' + ')).join('; ')}.</p>
+      )}
+    </section>
+  );
+}
+
+function StepList({ title, items, ordered }: { title: string; items?: string[]; ordered?: boolean }) {
+  if (!items?.length) return null;
+  const List = ordered ? 'ol' : 'ul';
+  return (
+    <section className="planner-stage-detail">
+      <h3>{title}</h3>
+      <List>{items.map((item) => <li key={item}>{item}</li>)}</List>
+    </section>
+  );
 }
 
 export function Guide(props: Workspace) {
   const { catalog, progress, update, busy } = props;
-  const stage = catalog.stages[progress.stage];
+  const openGuidance = usePreferences((state) => state.openGuidance);
+  const [selection, selectStage] = useState<{ index: number; stage: number; version: Progress['guideVersion'] }>();
+  const index = selection && selection.stage === progress.stage && selection.version === progress.guideVersion ? selection.index : progress.stage;
+  const stage = catalog.stages[index];
+  const preview = index !== progress.stage;
+  const advice = progress.guidance?.gem;
+
+  function inspect(index: number) {
+    selectStage(index === progress.stage ? undefined : { index, stage: progress.stage, version: progress.guideVersion });
+  }
 
   return (
     <div className="planner-guide">
@@ -70,7 +142,7 @@ export function Guide(props: Workspace) {
         <div>
           <p className="planner-eyebrow"><Compass size={14} /> Campaign guide</p>
           <h1>Leveling guide</h1>
-          <p>Choose a stage to see its objectives and skill priorities.</p>
+          <p>Inspect any stage without changing the one you’re tracking.</p>
         </div>
         <span className="planner-patch">POE2 <strong>{catalog.version}</strong></span>
       </header>
@@ -79,233 +151,94 @@ export function Guide(props: Workspace) {
         <div className="planner-guide-layout">
           <nav className="planner-stage-nav" aria-label="Guide stages">
             <h2 className="planner-eyebrow">Guide stages</h2>
-            {catalog.stages.map((entry, index) => (
-              <button
-                type="button"
-                className="planner-stage-button"
-                aria-current={progress.stage === index ? 'step' : undefined}
-                disabled={busy}
-                key={index}
-                onClick={() => { if (progress.stage !== index) update({ stage: index }); }}
-              >
-                <span className="planner-stage-number">{ordinal(index)}</span>
-                <span><strong>{entry.title}</strong><small>Level {entry.level}</small></span>
-                <ChevronRight size={14} />
-              </button>
-            ))}
+            <ol className="planner-stage-route">
+              {catalog.stages.map((entry, position) => (
+                <li key={entry.title}>
+                  <button
+                    type="button" className="planner-stage-button" aria-current={progress.stage === position ? 'step' : undefined}
+                    aria-pressed={position === index} onClick={() => inspect(position)}
+                  >
+                    <span className="planner-stage-number">{String(position + 1).padStart(2, '0')}</span>
+                    <span><strong>{entry.title}</strong><small>{progress.stage === position ? 'Tracked stage' : `Level ${entry.level} guide marker`}</small></span>
+                    <ChevronRight size={14} aria-hidden="true" />
+                  </button>
+                </li>
+              ))}
+            </ol>
           </nav>
 
           <div className="planner-stage-content">
-            <header className="planner-stage-hero">
-              <div className="planner-stage-orbit" aria-hidden="true"><Sparkles size={46} strokeWidth={0.85} /></div>
-              <p className="planner-eyebrow">Stage {ordinal(progress.stage)} <span className="planner-divider">/</span> Level {stage.level}</p>
+            <header className="planner-stage-hero lens" data-preview={preview || undefined}>
+              <div className="planner-stage-orbit" aria-hidden="true"><Compass size={88} strokeWidth={0.5} /></div>
+              <p className="planner-eyebrow">{preview ? 'Preview · ' : ''}Stage {String(index + 1).padStart(2, '0')} <span className="planner-divider">/</span> Level {stage.level} guide marker</p>
               <h2>{stage.title}</h2>
+              {stage.checkpoint ? <p className="planner-detail">Guide target: {stage.checkpoint} planned regular passives. This is not an earned point count.</p> : null}
               {stage.notes && <p className="planner-stage-notes">{stage.notes}</p>}
             </header>
 
-            <section className="planner-panel planner-checklist">
-              <ObjectiveHeading stage={stage} progress={progress} />
-              <ObjectiveList {...props} stage={stage} />
-              {stage.objectives.length === 0 && <p className="planner-empty">No objectives for this stage.</p>}
-            </section>
+            {preview ? (
+              <section className="planner-panel planner-stage-preview lens" aria-label="Stage preview">
+                <p>Preview only. Your tracked stage is <strong>{catalog.stages[progress.stage]?.title}</strong>.</p>
+                <div className="planner-actions">
+                  <button type="button" className="planner-button quartz" onClick={() => inspect(progress.stage)}>Back to tracked stage</button>
+                  <button type="button" className="planner-button prism" disabled={busy} onClick={() => update({ stage: index })}>Track this stage</button>
+                </div>
+              </section>
+            ) : advice?.reason && (
+              <section className="planner-panel planner-stage-advice lens" aria-label="Gem guidance">
+                <div className="planner-section-heading"><h2><Zap size={16} /> Next gem step{advice.target ? ` · ${advice.target}` : ''}</h2></div>
+                <p>{advice.reason}</p>
+                {advice.prerequisite && <p className="planner-detail">{advice.prerequisite}</p>}
+                <div className="planner-actions"><button type="button" className="planner-button prism" onClick={() => openGuidance('skills')}>Open Skills <ArrowRight size={15} /></button></div>
+              </section>
+            )}
 
-            <section className="planner-panel planner-priorities">
-              <div className="planner-section-heading"><h2><Zap size={16} /> Skill priorities</h2></div>
-              {stage.skills.length === 0 ? <p className="planner-empty">No skills listed for this stage.</p> : (
-                <ul className="planner-priority-list">
-                  {stage.skills.map((name) => {
-                    const planned = progress.skills.find((skill) => skill.name === name);
-                    const supports = compatibleSupports(catalog.gems, name);
-                    return (
-                      <li key={name}>
-                        <div className="planner-priority-title">
-                          <span className="planner-gem-icon"><Zap size={15} /></span>
-                          <div><strong>{name}</strong><span>{planned ? 'In your plan' : 'Active skill'}</span></div>
-                        </div>
-                        {supports.length > 0 && (
-                          <ul className="planner-chips" aria-label={`Compatible supports for ${name}`}>
-                            {supports.map((support) => (
-                              <li key={support.name} className={planned?.supports.includes(support.name) ? 'planner-chip-planned' : undefined}>
-                                {planned?.supports.includes(support.name) && <Check size={12} aria-label="In your plan" />}{support.name}
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-                      </li>
-                    );
-                  })}
-                </ul>
-              )}
-            </section>
+            <div className="planner-journal">
+              <StageObjectives {...props} stage={stage} index={index} preview={preview} />
+              <StageLoadout catalog={catalog} index={index} progress={progress} />
+
+              <div className="planner-journal-main">
+                {!!(stage.shopping?.length || stage.requirements?.length || stage.upgrades?.length || stage.fallback) && (
+                  <section className="planner-panel planner-field-notes">
+                    <div className="planner-section-heading"><h2><ListChecks size={16} /> Gems and sockets</h2></div>
+                    <StepList title="Shopping order" items={stage.shopping} ordered />
+                    <StepList title="Socket & upgrade priorities" items={stage.upgrades} ordered />
+                    <StepList title="Requirements to check in game" items={stage.requirements} />
+                    {stage.fallback && <div className="planner-stage-detail"><h3>Fallback</h3><p>{stage.fallback}</p></div>}
+                  </section>
+                )}
+
+                {!!(stage.packs || stage.boss || stage.gear?.length || stage.granted?.length) && (
+                  <section className="planner-panel planner-field-notes">
+                    <div className="planner-section-heading"><h2><Compass size={16} /> How to play this stage</h2></div>
+                    {stage.packs && <div className="planner-stage-detail"><h3>Packs</h3><p>{stage.packs}</p></div>}
+                    {stage.boss && <div className="planner-stage-detail"><h3>Bosses</h3><p>{stage.boss}</p></div>}
+                    <StepList title="Equipment priorities" items={stage.gear} ordered />
+                    <StepList title="Optional weapon-granted skills (not gem cuts)" items={stage.granted} />
+                  </section>
+                )}
+              </div>
+            </div>
+
+            {index === catalog.stages.length - 1 && (
+              <section className="planner-panel lens">
+                <div className="planner-section-heading"><h2>End of current guide</h2></div>
+                <p className="planner-detail">This guide plans {catalog.route.length} regular passives. Reaching its last stage does not complete the campaign or allocate those points.</p>
+                <div className="planner-actions"><button type="button" className="planner-button prism" onClick={() => openGuidance('tree')}>Plan on the passive tree</button></div>
+              </section>
+            )}
 
             <div className="planner-stage-pagination" aria-label="Stage navigation">
-              <button className="planner-button" type="button" disabled={busy || progress.stage === 0} onClick={() => update({ stage: progress.stage - 1 })}>
+              <button className="planner-button quartz" type="button" disabled={index === 0} onClick={() => inspect(index - 1)}>
                 <ChevronLeft size={15} /> Previous stage
               </button>
-              <button className="planner-button planner-button-accent" type="button" disabled={busy || progress.stage === catalog.stages.length - 1} onClick={() => update({ stage: progress.stage + 1 })}>
+              <button className="planner-button quartz" type="button" disabled={index === catalog.stages.length - 1} onClick={() => inspect(index + 1)}>
                 Next stage <ArrowRight size={15} />
               </button>
             </div>
           </div>
         </div>
       ) : <p className="planner-empty">No guide stage available.</p>}
-    </div>
-  );
-}
-
-export function Skills({ catalog, progress, update, busy }: Workspace) {
-  const [selectedName, setSelectedName] = useState<string>();
-  const activeGems = catalog.gems.filter((gem) => !gem.support);
-  const gem = activeGems.find((entry) => entry.name === (selectedName ?? progress.skills[0]?.name)) ?? activeGems[0];
-  const stage = catalog.stages[progress.stage];
-  const planned = progress.skills.find((skill) => skill.name === gem?.name);
-  const supports = gem ? compatibleSupports(catalog.gems, gem.name) : [];
-
-  function toggleSkill(active: Gem) {
-    update({ skills: planned
-      ? progress.skills.filter((skill) => skill.name !== active.name)
-      : [...progress.skills, { name: active.name, supports: [] }],
-    });
-  }
-
-  function toggleSupport(support: Gem) {
-    if (!planned) return;
-    const next = planned.supports.includes(support.name)
-      ? planned.supports.filter((name) => name !== support.name)
-      : [...planned.supports, support.name];
-    update({ skills: progress.skills.map((skill) => skill === planned ? { ...skill, supports: next } : skill) });
-  }
-
-  return (
-    <div className="planner-skills">
-      <header className="planner-page-title">
-        <div>
-          <p className="planner-eyebrow"><GemIcon size={14} /> Gem planner</p>
-          <h1>Skills &amp; supports</h1>
-          <p>Plan skills with selected compatible supports. Check sockets, attributes and Spirit in game.</p>
-        </div>
-        <span className="planner-patch"><strong>{progress.skills.length}</strong> {progress.skills.length === 1 ? 'SKILL' : 'SKILLS'} PLANNED</span>
-      </header>
-
-      {gem ? (
-        <div className="planner-skills-layout">
-          <section className="planner-panel planner-skill-list" aria-labelledby="planner-active-heading">
-            <div className="planner-section-heading"><h2 id="planner-active-heading"><Zap size={16} /> Active skills</h2></div>
-            {activeGems.map((entry) => {
-              const skill = progress.skills.find((item) => item.name === entry.name);
-              const priority = stage?.skills.includes(entry.name);
-              return (
-                <button
-                  type="button" key={entry.name} className="planner-skill-button"
-                  aria-pressed={gem.name === entry.name} onClick={() => setSelectedName(entry.name)}
-                >
-                  <span className="planner-gem-icon"><Zap size={15} /></span>
-                  <span>
-                    <strong>{entry.name}</strong>
-                    <small>{skill ? `${skill.supports.length} ${skill.supports.length === 1 ? 'support' : 'supports'} planned` : priority ? 'Stage priority' : 'Active skill'}</small>
-                  </span>
-                  {skill ? <Check size={15} className="planner-skill-added" aria-label="In your plan" /> : <ChevronRight size={14} />}
-                </button>
-              );
-            })}
-          </section>
-
-          <div className="planner-skill-content">
-            <section className="planner-panel planner-selected-skill" aria-labelledby="planner-selected-heading">
-              <div className="planner-selected-top">
-                <span className="planner-gem-icon planner-gem-icon-large"><Zap size={25} strokeWidth={1.65} /></span>
-                <div>
-                  <p className="planner-eyebrow">{stage?.skills.includes(gem.name) ? 'Stage priority' : 'Active skill'}</p>
-                  <h2 id="planner-selected-heading">{gem.name}</h2>
-                </div>
-                <button
-                  className={`planner-button${planned ? '' : ' planner-button-accent'}`}
-                  type="button" disabled={busy}
-                  onClick={() => { setSelectedName(gem.name); toggleSkill(gem); }}
-                >
-                  {planned ? <><Minus size={15} /> Remove skill</> : <><Plus size={15} /> Add skill</>}
-                </button>
-              </div>
-              {gem.description && <p className="planner-gem-description">{gem.description}</p>}
-            </section>
-
-            <section className="planner-panel planner-supports" aria-labelledby="planner-supports-heading">
-              <div className="planner-section-heading">
-                <h2 id="planner-supports-heading"><GemIcon size={16} /> Compatible supports</h2>
-                <span className="planner-metric">{planned?.supports.length ?? 0} planned</span>
-              </div>
-              {supports.length === 0 ? <p className="planner-empty">No compatible supports listed for {gem.name}.</p> : (
-                <>
-                  {!planned && <p className="planner-support-hint">Add {gem.name} to your plan to choose supports.</p>}
-                  <ul className="planner-support-list">
-                    {supports.map((support) => {
-                      const added = planned?.supports.includes(support.name);
-                      return (
-                        <li key={support.name}>
-                          <span className="planner-gem-icon planner-support-icon"><GemIcon size={15} /></span>
-                          <div><strong>{support.name}</strong>{support.description && <p>{support.description}</p>}</div>
-                          <button
-                            className={`planner-button planner-icon-button${added ? ' planner-support-added' : ''}`}
-                            type="button" disabled={busy || !planned}
-                            aria-label={`${added ? 'Remove' : 'Add'} ${support.name}`}
-                            onClick={() => toggleSupport(support)}
-                          >{added ? <Minus size={15} /> : <Plus size={15} />}</button>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </>
-              )}
-            </section>
-          </div>
-        </div>
-      ) : <p className="planner-empty">No active skills available.</p>}
-    </div>
-  );
-}
-
-export function Companion(props: Workspace) {
-  const { catalog, progress, update, busy } = props;
-  const stage = catalog.stages[progress.stage];
-  const nextId = catalog.route.find((id) => !progress.allocated.includes(id));
-  const next = nextId === undefined ? undefined : catalog.nodes.find((node) => node.id === nextId);
-
-  return (
-    <div className="planner-companion">
-      <header className="planner-companion-header">
-        <span className="planner-companion-mark"><Compass size={22} strokeWidth={1.5} /></span>
-        <div><h1>Exile Atlas</h1><p>{catalog.build}</p></div>
-        <span className="planner-eyebrow planner-companion-level">Lv. {progress.level}</span>
-      </header>
-
-      <div className="planner-companion-content">
-        <section className="planner-panel planner-next-point">
-          <div className="planner-section-heading">
-            <h2><Route size={16} /> Next passive point</h2>
-          </div>
-          {next ? (
-            <>
-              <div className="planner-next-point-name"><span className="planner-gem-icon"><CircleDot size={16} /></span><strong>{next.name}</strong></div>
-              {next.stats.length > 0 && <ul className="planner-point-stats">{next.stats.map((stat, index) => <li key={index}>{stat}</li>)}</ul>}
-              <button className="planner-button planner-button-accent" type="button" disabled={busy} onClick={() => update({ allocated: [...progress.allocated, next.id] })}>
-                <Plus size={15} /> Mark allocated
-              </button>
-            </>
-          ) : <p className="planner-empty">{catalog.route.length > 0 ? 'Route complete.' : 'No passive route available.'}</p>}
-        </section>
-
-        {stage && (
-          <section className="planner-panel planner-companion-objectives">
-            <div className="planner-companion-stage">
-              <p className="planner-eyebrow"><BookOpen size={13} /> Stage {ordinal(progress.stage)} <span className="planner-divider">/</span> Level {stage.level}</p>
-              <p>{stage.title}</p>
-            </div>
-            <ObjectiveHeading stage={stage} progress={progress} />
-            <ObjectiveList {...props} stage={stage} />
-            {stage.objectives.length === 0 && <p className="planner-empty">No objectives for this stage.</p>}
-          </section>
-        )}
-      </div>
     </div>
   );
 }

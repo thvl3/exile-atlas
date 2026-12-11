@@ -1,0 +1,44 @@
+{
+  "version": "1.0.0",
+  "file": "data/gem-levels.json",
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-11",
+  "sha256": "f34ad07eae7c27517f0cd3361af238b2d587c57e5984071fd854252782c00d2e",
+  "license": "Numerical game requirements only; game content belongs to Grinding Gear Games. No upstream prose or artwork embedded.",
+  "confidence": "Reference-checked against published records, not verified in the game client.",
+  "sources": [
+    {
+      "title": "Grinding Gear Games — Content Update 1.0.0",
+      "url": "https://pathofexile2.com/news/683",
+      "use": "Patch boundary and Arc/Orb changes. Gem reshaping exists but is not modeled; do not infer inventory or preserve sockets when reshaping."
+    },
+    {
+      "title": "PoE2DB — Level Effect tables",
+      "records": [
+        "https://poe2db.tw/us/Spark", "https://poe2db.tw/us/Frost_Bomb", "https://poe2db.tw/us/Flame_Wall",
+        "https://poe2db.tw/us/Snap", "https://poe2db.tw/us/Arc", "https://poe2db.tw/us/Orb_of_Storms",
+        "https://poe2db.tw/us/Mana_Remnants", "https://poe2db.tw/us/Elemental_Weakness", "https://poe2db.tw/us/Mana_Tempest",
+        "https://poe2db.tw/us/Siphon_Elements", "https://poe2db.tw/us/Archmage"
+      ],
+      "use": "Each listed gem uses the recorded level and Intelligence values from its own minimum level through level 20. Raw level 0 for gem level 1 is normalized to character level 1. The catalog supplies minimum, separate Spirit cost and support compatibility."
+    },
+    {
+      "title": "Path of Exile 2 Wiki — Gem and Gem socket",
+      "records": [
+        "https://www.poe2wiki.net/index.php?title=Gem&oldid=137503",
+        "https://www.poe2wiki.net/index.php?title=Gem_socket&oldid=132418"
+      ],
+      "use": "Separate Spirit and Skill Gem currency, engrave at the uncut level, support categories per skill, cumulative support attribute budgets separate from active requirements, and 2–5 support sockets on normal skill gems."
+    },
+    {
+      "title": "PoE2DB — Uncut Support Gems",
+      "url": "https://poe2db.tw/us/Uncut_Support_Gems",
+      "use": "Advise spending only the matching support tier on curated, compatible links; do not infer that an uncut's drop level is required to equip the support."
+    }
+  ],
+  "limitations": [
+    "This models base gem levels, not levels granted by items, corruption or mastery.",
+    "Skill advice does not assume additional sources of Spirit, gear, available Jeweller’s Orbs, loose cut gems or freshly unlocked support sockets.",
+    "Tracked persistent skills are treated as intentional concurrent reservations. No per-weapon-set or activation model and no simulation of reservation multipliers; check effects outside this catalog in game."
+  ]
+}

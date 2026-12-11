@@ -1,0 +1,70 @@
+.gem-art {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.gem-art__shadow,
+.gem-art__bezel,
+.gem-art__stone {
+  stroke-linejoin: round;
+}
+
+.gem-art__shadow {
+  fill: #070a12;
+  stroke: #070a12;
+  stroke-width: 8;
+  opacity: .76;
+}
+
+.gem-art__bezel {
+  fill: none;
+  stroke-width: 6;
+}
+
+.gem-art__stone {
+  stroke: #171722;
+  stroke-width: 1.8;
+}
+
+.gem-art__crown {
+  opacity: .26;
+}
+
+.gem-art__shade {
+  opacity: .38;
+}
+
+.gem-art__table {
+  opacity: .32;
+}
+
+.gem-art__inlay,
+.gem-art__glint,
+.gem-art__rune,
+.gem-art__marks {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.gem-art__inlay {
+  stroke-width: .85;
+  opacity: .43;
+}
+
+.gem-art__glint {
+  stroke-width: 1.5;
+  opacity: .83;
+}
+
+.gem-art__rune {
+  stroke-width: 1.95;
+}
+
+.gem-art__marks {
+  stroke: #e4cfa5;
+  stroke-width: 1.65;
+}

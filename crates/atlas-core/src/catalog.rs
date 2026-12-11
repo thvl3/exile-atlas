@@ -1,4 +1,4 @@
-use crate::{Catalog, Gem, NodeId, Passive, Stage};
+use crate::{Catalog, Gem, Graph, NodeId, Passive, Progress, Stage};
 use serde::Deserialize;
 use std::collections::{HashMap, HashSet};
 use std::sync::LazyLock;
@@ -13,7 +13,18 @@ const GUIDE: &str = include_str!(concat!(
 struct TreeData {
     start: NodeId,
     nodes: Vec<Passive>,
-    route: Vec<NodeId>,
+    ascendancy: Graph,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct Routes {
+    version: String,
+    regular_root: NodeId,
+    legacy26: Vec<NodeId>,
+    regular89: Vec<NodeId>,
+    ascendancy_root: NodeId,
+    stormweaver8: Vec<NodeId>,
 }
 
 #[derive(Deserialize)]
@@ -40,15 +51,67 @@ impl Atlas {
         &self.catalog
     }
 
+    pub fn route(&self, progress: &Progress) -> &[NodeId] {
+        if progress.guide_version == 1 {
+            &self.catalog.legacy_route
+        } else {
+            &self.catalog.route
+        }
+    }
+
+    pub fn stages(&self, progress: &Progress) -> &[Stage] {
+        if progress.guide_version == 1 {
+            &self.catalog.legacy_stages
+        } else {
+            &self.catalog.stages
+        }
+    }
+
     fn read_embedded() -> Result<Self, String> {
         let tree: TreeData = serde_json::from_str(TREE)
             .map_err(|err| format!("Invalid embedded tree.json: {err}"))?;
         let guide: GuideData = serde_json::from_str(GUIDE)
             .map_err(|err| format!("Invalid embedded guide.json: {err}"))?;
+        let routes: Routes = serde_json::from_str(include_str!("../../../data/routes.json"))
+            .map_err(|err| format!("Invalid route fixture: {err}"))?;
+        let mut legacy: GuideData =
+            serde_json::from_str(include_str!("../../../data/guide-legacy.json"))
+                .map_err(|err| format!("Invalid original guide: {err}"))?;
+        if routes.version != guide.version
+            || legacy.version != guide.version
+            || legacy.build != guide.build
+            || routes.regular_root != tree.start
+            || routes.ascendancy_root != tree.ascendancy.start
+            || guide.stages.len() != legacy.stages.len()
+        {
+            return Err("Guide, route and topology versions or starting markers disagree".into());
+        }
+        for (i, stage) in legacy.stages.iter_mut().enumerate() {
+            stage.objective_ids = (0..stage.objectives.len())
+                .map(|j| format!("{i}:{j}"))
+                .collect();
+        }
+        let mut ids = HashSet::new();
+        for stage in &guide.stages {
+            if stage.objectives.len() != stage.objective_ids.len()
+                || stage
+                    .objective_ids
+                    .iter()
+                    .any(|id| id.trim().is_empty() || !ids.insert(id))
+            {
+                return Err(format!("Invalid objective IDs in {}", stage.title));
+            }
+        }
         Self::new(Catalog {
             start: tree.start,
             nodes: tree.nodes,
-            route: tree.route,
+            route: routes.regular89,
+            ascendancy: Graph {
+                route: routes.stormweaver8,
+                ..tree.ascendancy
+            },
+            legacy_route: routes.legacy26,
+            legacy_stages: legacy.stages,
             version: guide.version,
             build: guide.build,
             stages: guide.stages,
@@ -58,8 +121,14 @@ impl Atlas {
     }
 
     pub(crate) fn new(catalog: Catalog) -> Result<Self, String> {
-        let mut index = HashMap::with_capacity(catalog.nodes.len());
-        for (i, node) in catalog.nodes.iter().enumerate() {
+        let mut index =
+            HashMap::with_capacity(catalog.nodes.len() + catalog.ascendancy.nodes.len());
+        for (i, node) in catalog
+            .nodes
+            .iter()
+            .chain(&catalog.ascendancy.nodes)
+            .enumerate()
+        {
             if node.id == NodeId(0) || index.insert(node.id, i).is_some() {
                 return Err(format!("Invalid or duplicate passive ID {}", node.id));
             }
@@ -71,13 +140,27 @@ impl Atlas {
             }
         }
         let atlas = Self { catalog, index };
-        atlas.validate_tree()?;
+        let c = atlas.catalog();
+        atlas.validate_tree(c.start, &c.nodes, &c.route)?;
+        if !c.legacy_route.is_empty() {
+            atlas.validate_route(c.start, &c.legacy_route)?;
+        }
+        let asc = &c.ascendancy;
+        if !asc.nodes.is_empty() || !asc.route.is_empty() {
+            atlas.validate_tree(asc.start, &asc.nodes, &asc.route)?;
+        }
         atlas.validate_guide()?;
         Ok(atlas)
     }
 
     pub(crate) fn node(&self, id: NodeId) -> Option<&Passive> {
-        self.index.get(&id).map(|&i| &self.catalog.nodes[i])
+        let i = *self.index.get(&id)?;
+        let nodes = &self.catalog.nodes;
+        Some(if i < nodes.len() {
+            &nodes[i]
+        } else {
+            &self.catalog.ascendancy.nodes[i - nodes.len()]
+        })
     }
 
     pub(crate) fn allocatable_node(&self, id: NodeId) -> Result<&Passive, String> {
@@ -94,15 +177,19 @@ impl Atlas {
         self.catalog.gems.iter().find(|gem| gem.name == name)
     }
 
-    fn validate_tree(&self) -> Result<(), String> {
-        let start = self.catalog.start;
+    fn validate_tree(
+        &self,
+        start: NodeId,
+        nodes: &[Passive],
+        route: &[NodeId],
+    ) -> Result<(), String> {
         let start_node = self
             .node(start)
             .ok_or_else(|| format!("Unknown start passive {start}"))?;
-        if start_node.allocatable {
+        if start_node.allocatable || !nodes.iter().any(|node| node.id == start) {
             return Err(format!("Start passive {start} must not be allocatable"));
         }
-        for node in &self.catalog.nodes {
+        for node in nodes {
             for (i, &id) in node.links.iter().enumerate() {
                 let other = self
                     .node(id)
@@ -113,6 +200,9 @@ impl Atlas {
                         node.id
                     ));
                 }
+                if (self.index[&id] < self.catalog.nodes.len()) != (start == self.catalog.start) {
+                    return Err(format!("Passive {} links across point types", node.id));
+                }
                 if !other.links.contains(&node.id) {
                     return Err(format!(
                         "Passive {} links to {id} without a reverse link",
@@ -122,9 +212,13 @@ impl Atlas {
             }
         }
 
-        let mut reached = HashSet::with_capacity(self.catalog.route.len() + 1);
+        self.validate_route(start, route)
+    }
+
+    fn validate_route(&self, start: NodeId, route: &[NodeId]) -> Result<(), String> {
+        let mut reached = HashSet::with_capacity(route.len() + 1);
         reached.insert(start);
-        for &id in &self.catalog.route {
+        for &id in route {
             let node = self.allocatable_node(id)?;
             if reached.contains(&id) {
                 return Err(format!("Duplicate route passive {id}"));

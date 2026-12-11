@@ -1,0 +1,121 @@
+{
+  "version": "1.0.0",
+  "build": "Arc Stormweaver",
+  "stages": [
+    {
+      "title": "Riverbank · First Spark",
+      "level": 1,
+      "objectives": [
+        "Take Spark from the Sorceress's starting gem chest and put it on your skill bar.",
+        "Defeat the Bloated Miller and reach Clearfell Encampment.",
+        "Collect the first Uncut Skill Gem from Renly."
+      ],
+      "skills": ["Spark"],
+      "notes": "Cast Spark into groups from a safe position. Its projectiles scatter along the ground, so aim into the space enemies are moving through and reposition between casts. If you missed the starter gem, cut Spark from a level 1 Uncut Skill Gem."
+    },
+    {
+      "title": "Act 1 · Build the Spark rotation",
+      "level": 2,
+      "objectives": [
+        "Cut Frost Bomb and Flame Wall from separate Uncut Skill Gems (level 1 or higher).",
+        "Use an early Uncut Support Gem for Pierce I on Spark, or Rapid Casting I if you prefer faster casts.",
+        "Check drops and town stock for a Voltaic Staff; try its Lightning Bolt if you find one."
+      ],
+      "skills": ["Spark", "Frost Bomb", "Flame Wall"],
+      "notes": "The Abandoned Stash in Clearfell's Mysterious Campsite is an early place to look for uncut gems. Place Flame Wall between you and the pack, then fire Spark through it for added Fire damage. Against tough targets, put Frost Bomb where its pulses can apply Elemental Exposure. Its detonation gives you a Cold Infusion automatically; the next Spark that consumes it fires extra sparks in a circle. A level 2 Voltaic Staff grants Lightning Bolt, a zero-mana Shock spell for small targets or when low on Mana. It is optional and does not require a gem."
+    },
+    {
+      "title": "Act 1 · Mana Remnants",
+      "level": 10,
+      "objectives": [
+        "Find Freythorn from the Hunting Grounds and complete its rituals to challenge the King in the Mists.",
+        "Use the Gembloom Skull for +30 Spirit; cut Mana Remnants with the level 4 Uncut Spirit Gem and activate it.",
+        "Defeat the Executioner in Ogham Village, free Leitis and speak to her for a level 5 Uncut Skill Gem."
+      ],
+      "skills": ["Spark", "Frost Bomb", "Flame Wall", "Mana Remnants"],
+      "notes": "Level 10 is the gem's minimum, not a deadline for Freythorn. Mana Remnants reserves 30 Spirit. Ailmented kills can drop Mana Remnants, and critting an ailmented enemy can spawn one periodically. Pick them up for Mana; they can refill above your usual maximum. Keep a Mana Flask for fights where few Remnants appear."
+    },
+    {
+      "title": "Late Act 1 · Switch to Arc",
+      "level": 14,
+      "objectives": [
+        "Cut Arc with a level 5 Uncut Skill Gem and equip it at level 14 with 28 Intelligence.",
+        "Cut Orb of Storms with a second level 5 Uncut Skill Gem or higher; Earning Passage in early Act 2 is another source.",
+        "Move Rapid Casting I from Spark to Arc or cut it if needed. Use Zenith I only if you can usually stay above 90% Mana.",
+        "Practice casting Arc near the Orb and letting the Orb expire before replacing it."
+      ],
+      "skills": ["Arc", "Orb of Storms", "Frost Bomb", "Mana Remnants"],
+      "notes": "Both Arc and Orb of Storms are tier 5 in 1.0. Use Arc as your clear spell once equipped; keep Spark until Arc is ready. Place Orb of Storms near tough packs or bosses and cast Arc close to it to trigger its bolts. When the Orb expires, its Lightning Infusion is collected automatically, even at a distance. Arc consumes an available Lightning Infusion to chain farther and deal 100% more damage. Once Arc is your main spell, generally leave Flame Wall out: it can spend the Lightning Infusion before Arc."
+    },
+    {
+      "title": "Act 2 · Curse, burst and ascend",
+      "level": 22,
+      "objectives": [
+        "Use a level 7 Uncut Skill Gem for Elemental Weakness; the Act 2 Trail of Corruption awards one.",
+        "Cut Mana Tempest with a separate level 7 Uncut Skill Gem or higher when you have one to spare.",
+        "Defeat Balbala in Traitor's Passage, use her Barya in the Trial of the Sekhemas and choose Stormweaver.",
+        "Take Constant Gale for permanent Arcane Surge. Try Overabundance I on Orb of Storms if you can use the shorter-lived extra Orb."
+      ],
+      "skills": ["Arc", "Orb of Storms", "Frost Bomb", "Elemental Weakness", "Mana Tempest", "Mana Remnants"],
+      "notes": "The two tier 7 skills require level 22 and 41 Intelligence. Against a boss, place Orb of Storms and Frost Bomb, then cast Elemental Weakness where the boss will be when the curse takes effect. Cast Arc near the Orb. Use Mana Tempest for a short window when you can stand safely and afford the Mana drain; step out rather than emptying your Mana pool. The trial is a campaign milestone, not a level 22 requirement."
+    },
+    {
+      "title": "Act 3 · Sustain the infusion loop",
+      "level": 26,
+      "objectives": [
+        "Defeat Ignagduk in the Azak Bog and use the Gemrot Skull for another +30 Spirit.",
+        "Cut Siphon Elements from a level 8 Uncut Spirit Gem or higher; activate it when you can reserve 30 more Spirit.",
+        "Use the first Lesser Jeweller's Orb you choose to spend on this setup to unlock Arc's third support socket.",
+        "Complete the Trial of Chaos in the Temple of Chaos when ready; take Tempest Caller for Elemental Storm on spell crits."
+      ],
+      "skills": ["Arc", "Orb of Storms", "Frost Bomb", "Elemental Weakness", "Mana Tempest", "Mana Remnants", "Siphon Elements"],
+      "notes": "Siphon Elements needs level 26 and 48 Intelligence. Reserve at least 60 Spirit to run it with Mana Remnants before any extra reservation from supports. Siphon Elements can create a Lightning Infusion Remnant when you Shock an enemy that isn't already Shocked. Collect these Remnants when safe. Keep Orb of Storms as the reliable source rather than counting on a proc."
+    },
+    {
+      "title": "Acts 4–6 · Prepare for maps",
+      "level": 50,
+      "objectives": [
+        "Upgrade Arc and your caster weapon while Mana costs and Intelligence requirements stay manageable.",
+        "Try Elemental Penetration on Arc and Potent Exposure on Frost Bomb as support sockets and tier 2 Uncut Support Gems allow.",
+        "Collect the Act 5 Gemcrust Skull in the Blighted Crypt for +40 Spirit if you need extra reservation room.",
+        "Raise life or Energy Shield and fill resistance gaps before finishing Act 6."
+      ],
+      "skills": ["Arc", "Orb of Storms", "Frost Bomb", "Elemental Weakness", "Mana Tempest", "Mana Remnants", "Siphon Elements"],
+      "notes": "Level 50 is a planning marker for the later campaign. Compare spell or Lightning damage, matching spell gem levels, cast speed and Mana sustain rather than judging weapons by gem levels alone. Clear packs with Arc; save the full Orb, Exposure, curse and Tempest setup for durable targets and moments when you can complete it safely."
+    },
+    {
+      "title": "Atlas · First Waystones",
+      "level": 65,
+      "objectives": [
+        "Finish Act 6 and follow Doryani to the Ziggurat Refuge.",
+        "Check your character sheet after the campaign and bring Fire, Cold and Lightning Resistance to 75% if possible.",
+        "Open and complete a low-risk Tier 1 Waystone map.",
+        "Check that Arc clears comfortably without an Infusion and that you can sustain Mana through a boss fight before moving up in tiers."
+      ],
+      "skills": ["Arc", "Orb of Storms", "Frost Bomb", "Elemental Weakness", "Mana Tempest", "Mana Remnants", "Siphon Elements"],
+      "notes": "Level 65 is a first-map target, not the Atlas unlock condition. Stay at low tiers if Mana or defences are shaky. Place an Orb for dangerous packs, use Frost Bomb and Elemental Weakness on bosses, then spend Lightning Infusions on Arc. Use short Mana Tempest windows and move out of danger even if that means interrupting the rotation."
+    }
+  ],
+  "gems": [
+    { "name": "Spark", "support": false, "description": "Tier 1 Skill Gem · Level 1, 4 Intelligence. Fires erratic Lightning projectiles. Consumes a Cold Infusion to fire extra sparks in a circle.", "compatible": [] },
+    { "name": "Frost Bomb", "support": false, "description": "Tier 1 Skill Gem · Level 1, 4 Intelligence. Pulses apply Elemental Exposure. At the end of its duration, the bomb detonates for Cold damage and gives you a Cold Infusion.", "compatible": [] },
+    { "name": "Flame Wall", "support": false, "description": "Tier 1 Skill Gem · Level 1, 4 Intelligence. Ignites enemies in the wall and adds Fire damage to projectiles passing through it. Can consume a Lightning Infusion to add Lightning damage too.", "compatible": [] },
+    { "name": "Mana Remnants", "support": false, "description": "Tier 4 Spirit Gem · Level 10, 21 Intelligence, 30 Spirit. Ailmented kills and periodic critical hits against ailmented enemies can produce Remnants that restore Mana and can overflow its maximum.", "compatible": [] },
+    { "name": "Arc", "support": false, "description": "Tier 5 Skill Gem · Level 14, 28 Intelligence. Lightning chains between nearby enemies. Consumes a Lightning Infusion for extra chains and 100% more damage.", "compatible": [] },
+    { "name": "Orb of Storms", "support": false, "description": "Tier 5 Skill Gem · Level 14, 28 Intelligence. Fires chaining Lightning bolts periodically and when you cast Spells nearby. Its expiry gives you a Lightning Infusion automatically.", "compatible": [] },
+    { "name": "Elemental Weakness", "support": false, "description": "Tier 7 Skill Gem · Level 22, 41 Intelligence. Applies an area curse after a short delay, lowering enemies' Elemental Resistances.", "compatible": [] },
+    { "name": "Mana Tempest", "support": false, "description": "Tier 7 Skill Gem · Level 22, 41 Intelligence. Empowers Mana-costing Spells while you stand in the storm, but drains Mana faster as you spend it.", "compatible": [] },
+    { "name": "Siphon Elements", "support": false, "description": "Tier 8 Spirit Gem · Level 26, 48 Intelligence, 30 Spirit. Can create an elemental Infusion Remnant when you Freeze, Shock or Ignite. Lightning Remnants require a newly Shocked target.", "compatible": [] },
+    { "name": "Pierce I", "support": true, "description": "Tier 1 · +5 Dexterity support requirement. Projectiles pierce a target but deal less damage after piercing.", "compatible": ["Spark"] },
+    { "name": "Rapid Casting I", "support": true, "description": "Tier 1 · +5 Intelligence support requirement. Increases the supported spell's cast speed.", "compatible": ["Spark", "Arc"] },
+    { "name": "Zenith I", "support": true, "description": "Tier 1 · +5 Intelligence support requirement. Gives the supported spell more damage while above 90% of maximum Mana.", "compatible": ["Spark", "Arc", "Orb of Storms"] },
+    { "name": "Magnified Area I", "support": true, "description": "Tier 1 · +5 Intelligence support requirement. Expands the area covered by the supported skill.", "compatible": ["Frost Bomb"] },
+    { "name": "Prolonged Duration I", "support": true, "description": "Tier 1 · +5 Strength support requirement. Makes the supported skill's effects last longer.", "compatible": ["Flame Wall"] },
+    { "name": "Overabundance I", "support": true, "description": "Tier 1 · +5 Dexterity support requirement. Raises the supported skill's Limit by one but halves its effect duration.", "compatible": ["Orb of Storms"] },
+    { "name": "Unleash", "support": true, "description": "Tier 1 · +5 Intelligence support requirement. Builds seals over time to repeat the supported spell, with less damage on repeats. Repeated Orbs still obey the Orb limit.", "compatible": ["Spark", "Arc", "Orb of Storms"] },
+    { "name": "Potent Exposure", "support": true, "description": "Tier 2 · +5 Intelligence support requirement. Increases the effect of Exposure applied by the supported skill.", "compatible": ["Frost Bomb"] },
+    { "name": "Elemental Penetration", "support": true, "description": "Tier 2 · +5 Intelligence support requirement. Supported hits penetrate Elemental Resistances. Replaces the three separate elemental penetration supports in 1.0.", "compatible": ["Spark", "Arc", "Orb of Storms"] },
+    { "name": "Harmonic Remnants I", "support": true, "description": "Tier 2 · +5 Intelligence support requirement. Lets you collect Remnants made by the supported skill from farther away.", "compatible": ["Mana Remnants", "Siphon Elements"] },
+    { "name": "Abundant Remnants I", "support": true, "description": "Tier 2 · +5 Intelligence support requirement. Gives the supported skill a chance to produce an additional Remnant.", "compatible": ["Frost Bomb", "Mana Remnants", "Orb of Storms", "Siphon Elements"] }
+  ]
+}

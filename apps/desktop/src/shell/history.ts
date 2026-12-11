@@ -4,7 +4,8 @@ import type { Progress } from '../contract';
 export type HistoryMove = 'undo' | 'redo';
 export type ProgressCommand =
   | { kind: 'create'; next: Progress }
-  | { kind: 'edit' | HistoryMove; before: Progress; next: Progress };
+  | { kind: 'edit' | HistoryMove; before: Progress; next: Progress }
+  | { kind: 'approve'; before: Progress; id: string };
 
 export interface ProgressHistory {
   revision: number;
@@ -14,10 +15,10 @@ export interface ProgressHistory {
 
 const HISTORY_LIMIT = 100;
 
-export function createCharacter(name: string): ProgressCommand {
+export function createCharacter(name: string): Extract<ProgressCommand, {kind:'create'}> {
   return {
     kind: 'create',
-    next: { revision: 0, name, level: 1, allocated: [], stage: 0, checked: [], skills: [] },
+    next: { revision: 0, name, level: 1, allocated: [], stage: 0, checked: [], skills: [], guideVersion: 2 },
   };
 }
 
@@ -50,6 +51,7 @@ export function recordSave(
   switch (command.kind) {
     case 'undo': return { revision, undo: undo.slice(0, -1), redo: [...redo, command.before] };
     case 'redo': return { revision, undo: [...undo, command.before], redo: redo.slice(0, -1) };
+    case 'approve':
     case 'edit': return { revision, undo: [...undo.slice(1 - HISTORY_LIMIT), command.before], redo: [] };
   }
 }

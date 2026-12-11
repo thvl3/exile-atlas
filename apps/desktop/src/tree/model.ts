@@ -1,4 +1,4 @@
-import type { Catalog, Passive } from '../contract';
+import type { Graph, Passive } from '../contract';
 
 export interface Point { x: number; y: number }
 export interface Bounds { left: number; top: number; right: number; bottom: number }
@@ -42,7 +42,7 @@ function radius(kind: string) {
   }
 }
 
-export function createAtlas(catalog: Catalog): Atlas {
+export function createAtlas(catalog: Graph): Atlas {
   const raw = new Map(catalog.nodes.map(node => [node.id, node]));
   const anchor = raw.get(catalog.start) ?? { x: 0, y: 0 };
   const distances: number[] = [];
@@ -147,8 +147,12 @@ export function searchNodes(atlas: Atlas, input: string): MapNode[] {
   return [...exact, ...prefix, ...includes].slice(0, 8);
 }
 
-export function nextRoutePoint(route: readonly number[], allocated: ReadonlySet<number>): number {
-  return route.findIndex(id => !allocated.has(id));
+export function minimapBounds(area: Bounds): Bounds {
+  const width = Math.max(area.right - area.left, (area.bottom - area.top) * 5 / 3, 36) * 1.1;
+  const height = width * 3 / 5;
+  const left = (area.left + area.right - width) / 2;
+  const top = (area.top + area.bottom - height) / 2;
+  return { left, top, right: left + width, bottom: top + height };
 }
 
 export type NodeState = 'origin' | 'allocated' | 'available' | 'locked' | 'unavailable';
@@ -163,17 +167,18 @@ export function nodeState(atlas: Atlas, node: MapNode, allocated: ReadonlySet<nu
   return links.some(link => link === atlas.start || allocated.has(link)) ? 'available' : 'locked';
 }
 
-export function canRefund(atlas: Atlas, id: number, allocated: ReadonlySet<number>): boolean {
-  if (id === atlas.start || !allocated.has(id)) return false;
-  const visited = new Set([atlas.start]);
-  const pending = [atlas.start];
-  for (let i = 0; i < pending.length; i++) {
-    for (const link of atlas.byId.get(pending[i])!.passive.links) {
-      if (link !== id && allocated.has(link) && !visited.has(link)) {
-        visited.add(link);
-        pending.push(link);
-      }
+export function canRefund(atlas: Atlas, id: number, ordered: readonly number[]): boolean {
+  // A valid saved allocation has to remain connected at every ordered prefix.
+  // A later alternate connection cannot support an earlier step.
+  const connected = new Set([atlas.start]);
+  let removed = false;
+  for (const retained of ordered) {
+    if (retained === id) {
+      removed = true;
+      continue;
     }
+    if (!atlas.byId.get(retained)?.passive.links.some(link => connected.has(link))) return false;
+    connected.add(retained);
   }
-  return pending.length === allocated.size;
+  return removed;
 }

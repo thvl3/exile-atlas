@@ -1,14 +1,24 @@
 # Implementation status
 
-## Phase 1 · first Windows slice
+## Phase 1.5 · Windows leveling preview
 
-Implemented: single local Arc Stormweaver profile, React/Tauri workspace, collapsible navigation, manual level and stage, SQLite persistence, session undo/redo, regular Sorceress tree from the 1.0.0 export, node inspection, search, guided preview and allocation, 26 recommended points, eight leveling stages, curated skill/support editor and a shared always-on-top companion.
+One local profile, manual reconciliation of level, rewards and trial pairs, separate 89-point Sorceress and eight-point Stormweaver guidance, original guide retention with opt-in migration, and an eight-stage guide to first maps. The main workspace and companion use the same Rust advice and transactional SQLite saves. Gem planning uses tracked totals and inventory rather than assuming drops. Session history is local to a window.
 
-Remaining before public release: signed distribution and dependency/license review, validation during real play, performance measurements and broader display/accessibility testing. The route stops after 26 points even though guide notes reach early maps. No automatic point budget, attribute selection, Ascendancy allocation, weapon sets, minimap, saved cameras, configurable companion opacity or global hotkeys. No claim of complete mechanical coverage.
+This is not a public release. Remaining gates: signed distribution, third-party and GGG redistribution clearance, fresh Windows-account testing, broader hardware and accessibility coverage, and verification during real gameplay. Not modeled: automatic quest reconciliation, every socket or skill interaction, item-granted levels, per-weapon-set trees and build effectiveness. Companion shortcuts are local to the focused app, not global game input.
+
+## Phase 2 · local build review and assistant access
+
+Implemented: experimental native PoE 2 comparison-target import, English clipboard equipment tracking, prioritized discrepancy reports, read-only stdio MCP, optional revision-bound proposal inbox, approval and undo. Codex can launch the installed server directly. ChatGPT requires a separately authorized private OpenAI tunnel; launchers do not create an account, register a plugin or run automatically.
+
+Official character synchronization is blocked until GGG accepts an application registration and grants `account:characters` access. The documented API is a server snapshot, not a stream of active gameplay. No undocumented endpoints, game files, screen monitoring or memory access are used.
+
+## Phase 2.1 · Path of Building bridge
+
+Implemented local PoE 2 saved XML discovery, explicit preview and linking, automatic save detection, independent snapshot comparisons, companion advice and MCP inspection. This is not an automatic GGG account refresh. Custom PoB directories, unsaved edits, build codes, writing back and executing PoB calculations are outside this bridge.
 
 ## Subsequent phases
 
-2. Multiple builds, version migrations, native and Path of Building import/export, equipment and comparison.
+2. Remaining build management: multiple builds, migration between game versions, native export, PoB share codes and full equipment editing.
 3. Rust combat calculations, validated fixtures and source-by-source explanations.
 4. Official authorized character synchronization, progression reconciliation and supported trade integrations.
 5. Deterministic optimization, Pareto comparisons and scenario analysis.

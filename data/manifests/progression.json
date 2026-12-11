@@ -1,0 +1,67 @@
+{
+  "version": "1.0.0",
+  "schemaVersion": 1,
+  "rules": {
+    "regularPoints": {
+      "levelRange": [1, 100],
+      "levelPoints": "One per level gained; a fresh level-one character has zero. The Sorceress starting marker is free.",
+      "questPoints": "Use only claimed points confirmed by the player. Quest Weapon Set Passive Skill Points may be spent on the shared tree; count once, not once per weapon set. Default-tree tracking does not model weapon-set-only allocations.",
+      "manualPoints": "Optional player-confirmed total replaces the derived total (level minus one plus confirmed quest points). Unknown quest points contribute zero to the confirmed minimum, not a claim that no quests were completed.",
+      "confidence": "Level and shared-tree rules are corroborated by the community references. Exact full-release quest totals are not assumed."
+    },
+    "ascendancyPoints": {
+      "pointPairs": 4,
+      "pointsPerPair": 2,
+      "confirmation": "Record the number of two-point awards actually earned at the altar, not the number of trial clears. Either trial can award points and a qualifying run may award multiple pairs. The Stormweaver starting marker is free.",
+      "trialPaths": [
+        "First: introductory one-floor Trial of the Sekhemas (Act 2, Balbala's Barya) or introductory four-round Trial of Chaos (Act 3, Chimeral Inscribed Ultimatum).",
+        "Second: clear the other introductory trial or a qualifying two-floor Sekhemas or seven-round Chaos run.",
+        "Third: qualifying three-floor Sekhemas or ten-round Chaos run.",
+        "Fourth: qualifying four-floor Sekhemas or ten-round Chaos plus defeating the Trialmaster."
+      ],
+      "confidence": "High for two-point pairs and separate spending; community references corroborated by earlier GGG patch notes. The GGG 1.0.0 notes do not restate trial tier requirements. Area level and minimum character level differ, so live advice uses the token's point-award tooltip rather than hard-coding those values."
+    },
+    "attributeChoices": {
+      "eligible": "Generic attribute nodes identified by isGenericAttribute in the pinned export and projected as kind=attribute. The exported stat offers +5 to a chosen attribute.",
+      "options": ["Intelligence", "Strength", "Dexterity"],
+      "unknown": "A missing choice is unresolved, not Intelligence. New allocations require a recorded choice; gear totals are never inferred.",
+      "confidence": "High: explicit flags and stat text in the pinned full-release export."
+    }
+  },
+  "routes": {
+    "file": "data/routes.json",
+    "topologyManifest": "data/manifests/tree.json",
+    "regularRoot": 54447,
+    "ascendancyRoot": 40721,
+    "sharedRegularPoints": 17,
+    "unionPoints": 98,
+    "firstDifference": {"point": 6, "legacy": 29502, "current": 22314},
+    "corrections": "No topology corrections to the supplied route IDs. Regular 89 and Stormweaver 8 are editorial recommendations, not minimum campaign unlock conditions. Guide migration keeps the character's allocations, including any extras; connector and refund lists are previews only.",
+    "legacyStageToCurrent": [0, 0, 1, 2, 3, 4, 5, 7],
+    "stormweaverPairs": [
+      {"ids": [64789, 8867], "names": ["Mana Regeneration", "Constant Gale"], "effect": "Permanent Arcane Surge."},
+      {"ids": [49759, 2857], "names": ["Shock Chance", "Strike Twice"], "effect": "Two Shocks on a target at once, with less Shock magnitude."},
+      {"ids": [12488, 49189], "names": ["Remnant Range", "Storm's Recollection"], "effect": "Collect remnants farther away and collect each reappearing remnant again."},
+      {"ids": [7246, 39204], "names": ["Mana Regeneration", "Force of Will"], "effect": "Branches from Constant Gale; redirects some damage from Life to Mana and strengthens Arcane Surge when Mana is missing. Being hit can leave less Mana for spell casting."}
+    ],
+    "affordability": [
+      {"marker": "Act 1", "regularPoints": 16, "levelWithNoQuestPoints": 17, "exampleWithConfirmedQuestPoints": {"points": 4, "minimumLevel": 13}},
+      {"marker": "Act 2", "regularPoints": 39, "levelWithNoQuestPoints": 40, "exampleWithConfirmedQuestPoints": {"points": 8, "minimumLevel": 32}},
+      {"marker": "Act 3", "regularPoints": 56, "levelWithNoQuestPoints": 57, "exampleWithConfirmedQuestPoints": {"points": 12, "minimumLevel": 45}},
+      {"marker": "Act 4", "regularPoints": 69, "levelWithNoQuestPoints": 70},
+      {"marker": "Acts 5–6", "regularPoints": 81, "levelWithNoQuestPoints": 82},
+      {"marker": "First maps", "regularPoints": 89, "levelWithNoQuestPoints": 90, "exampleWithConfirmedQuestPoints": {"points": 24, "minimumLevel": 66}}
+    ],
+    "affordabilityNote": "Examples follow level minus one plus confirmed quest points, not a promise that rewards were earned at the suggested stage. Early examples use the reported Act 1–3 subtotal; the 24-point first-maps example is hypothetical, not an assumed 1.0.0 campaign total."
+  },
+  "sources": [
+    {"title": "Grinding Gear Games — 1.0.0 passive tree export", "url": "https://github.com/grindinggear/poe2-skilltree-export/tree/1.0.0", "commit": "73854d1d3484e99dac5a4f82f3b6e0ab9ee45c18", "sha256": "765bcfa6f95d7361d8f0dbd820a38b32fe0a02ecf616bfbac75eba4b8e0f5966", "use": "Pinned data for roots, class membership, connector edges, allocatability, generic attributes and the four Stormweaver pairs. Stormweaver is Sorceress1; the exported edge between roots does not connect the point pools."},
+    {"title": "Grinding Gear Games — Content Update 1.0.0", "url": "https://pathofexile2.com/news/683", "use": "Full-release six-act structure and passive-tree changes; no claim of complete quest or trial award totals."},
+    {"title": "Path of Exile 2 Wiki — Passive Skill Tree and Weapon Set", "url": "https://www.poe2wiki.net/wiki/Passive_skill", "records": ["https://www.poe2wiki.net/wiki/Weapon_set", "https://www.poe2wiki.net/wiki/Level"], "use": "Sources for level-based earning, level range and the shared use of Weapon Set Passive Skill Points."},
+    {"title": "ConquestCapped — 1.0 campaign guide and Path of Exile 2 Wiki — Book of Specialisation", "url": "https://conquestcapped.com/guides/path-of-exile-2/campaign/", "records": ["https://www.poe2wiki.net/wiki/Book_of_Specialisation"], "use": "Secondary sources for early optional quest awards and their locations: Crowbell in the Hunting Grounds (and Una's Lute, Act 1), Kabala in Keth (and the Final Letter, Act 2), Mighty Silverfist in the Jungle Ruins (and the Blood Sacrifice, Act 3). They do not establish a later-act total."},
+    {"title": "Path of Exile 2 Wiki — Ascension trials", "url": "https://www.poe2wiki.net/index.php?title=Ascension_trials&oldid=135633", "use": "Point pairs, alternative trial paths, quest tokens, room and floor requirements, and rewards from qualifying runs."},
+    {"title": "Grinding Gear Games — Respeccing Ascendancy Classes And More", "url": "https://www.pathofexile.com/forum/view-thread/3755277", "use": "Primary historical corroboration for 7 chambers awarding up to four points and 10 chambers awarding up to six; area-level thresholds are not used as character-level validation."},
+    {"title": "Waypost — How to Ascend in PoE 2", "url": "https://waypost.gg/poe-2/ascend", "use": "Cross-checks community trial earning rules against GGG notes and explicitly distinguishes what the 1.0.0 patch notes do not confirm."}
+  ],
+  "validation": "Source and export checked; no in-game verification claimed. Only recorded level, reward counts, earned trial pairs, allocations and attribute choices affect point validation."
+}

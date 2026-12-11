@@ -1,0 +1,146 @@
+/* Shared optical materials. Keep refraction behind the label and put the brightest
+   highlights on the edges; type should remain legible even during a press. */
+:root {
+  --glass: rgb(13 25 46 / .62);
+  --glass-edge: rgb(162 213 255 / .21);
+  --glass-light: inset 0 1px 0 #dcf8ff17, inset 0 -1px 0 #647cc516;
+  --frost: blur(18px) saturate(130%);
+  --arc-radius: 16px;
+  --cut-radius: 10px;
+  --nebula: url('/art/veil.webp');
+  --facet: url('/art/kyanite.webp');
+  --edge-lit: #91e1ffc7;
+  --glass-field: inset 0 2px 5px #0004, 0 1px 0 #c2e4ff12;
+  --quartz-light: inset 0 1px 0 #eeffff26, inset 0 -1px 0 #a4c9ff12, inset 0 -4px 13px #2d579026, 0 2px 6px #02081952;
+  --prism-light: inset 0 1px 2px #d9ffffb8, inset 0 -2px 5px #3880f078, 0 0 0 1px #020b2566, 0 5px 15px #02071863, 0 0 20px #3a97ff30;
+}
+
+.crystal-discharge {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: 360px;
+  height: 154px;
+  z-index: 500;
+  pointer-events: none;
+  contain: strict;
+}
+
+:where(.lens) {
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--arc-radius);
+  background-color: var(--glass);
+  background-image: linear-gradient(150deg, #8cbfff0d, transparent 52%);
+  box-shadow: var(--glass-light), 0 10px 35px #02061a33;
+  backdrop-filter: var(--frost);
+}
+
+.atlas-app :is(.prism, .quartz) {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid var(--glass-edge);
+  border-top-color: #c6eaff54;
+  border-radius: var(--cut-radius);
+  background: linear-gradient(160deg,#b5daff1c,#91b7f008 53%,#917af413),#1020399e;
+  box-shadow: var(--quartz-light);
+  color: var(--ice);
+  cursor: pointer;
+  transition: box-shadow 155ms, border-color 150ms, background-color 140ms, color 140ms, scale 125ms ease-out;
+}
+.atlas-app .prism {
+  border-color: #9cdbff9e;
+  border-top-color: #d5fbffbd;
+  border-radius: 11px;
+  color: #f6fdff;
+  text-shadow: 0 1px 3px #030b23, 0 0 6px #062242;
+  background: linear-gradient(90deg, #0b1b5100, #0c235353 32% 68%, #0b1b5100), var(--facet) center / 100% 100% no-repeat #133366;
+  box-shadow: var(--prism-light);
+}
+.atlas-app .prism::after {
+  content: '';
+  position: absolute;
+  inset: 2px 3px;
+  border-radius: 8px;
+  pointer-events: none;
+  z-index: -1;
+  background: linear-gradient(112deg, transparent 37%, #b0f6ff24 46%, #ecffff74 49%, #adedff31 51%, transparent 62%) 100% 0 / 300% 100% no-repeat;
+}
+.atlas-app :is(.prism, .quartz):is(:hover, :focus-visible):enabled {
+  color: white;
+  border-color: var(--edge-lit);
+  box-shadow: inset 0 1px 0 #d6ffff6b, inset 0 0 16px #619ffe32, 0 0 16px #3c98ff31;
+}
+.atlas-app .prism:is(:hover, :focus-visible):enabled {
+  border-color: #dbfbff;
+  box-shadow: inset 0 0 15px #63d8ff89, 0 0 0 1px #83cdff47, 0 0 22px #317cff75, 0 4px 19px #0006;
+}
+.atlas-app :is(.prism, .quartz):active:enabled {
+  scale: .965;
+  transition-duration: 55ms;
+  box-shadow: inset 0 3px 9px #0008, inset 0 0 6px #92ffff9c, 0 0 20px #56d2ff80;
+}
+.atlas-app :is(.prism, .quartz):disabled {
+  border-color: #809cb42b;
+  background: #9eb7e30c;
+  box-shadow: none;
+  text-shadow: none;
+  color: var(--muted);
+  cursor: not-allowed;
+}
+.atlas-app :is(.prism, .quartz):focus-visible { outline: 2px solid var(--ice); outline-offset: 3px; }
+.atlas-app :is(input[type='number']:not(.atlas-level input), input[type='text'], select) {
+  background: #06112499;
+  border: 1px solid var(--glass-edge);
+  border-radius: 9px;
+  box-shadow: var(--glass-field);
+  color: var(--text);
+  transition: border-color 130ms, box-shadow 160ms;
+}
+.atlas-app select option { color: var(--text); background: var(--raised); }
+.atlas-app :is(input[type='number']:not(.atlas-level input), input[type='text'], select):focus {
+  border-color: var(--edge-lit);
+  box-shadow: var(--glass-field), 0 0 12px #67afff3d;
+}
+.atlas-app :is(input,select,summary,label) { accent-color: var(--lightning); }
+
+/* A single pointer-relative pool of light. Avoid filtering or clipping the
+   control itself so that focus outlines, floating menus and labels stay crisp. */
+.atlas-app :where(button:not(.atlas-switch,.atlas-tree-minimap), summary, .atlas-build-option, .planner-objective, .companion-checklist label) {
+  position: relative;
+  isolation: isolate;
+}
+.atlas-app :where(button:not(.atlas-switch,.atlas-tree-minimap), summary, .atlas-build-option, .planner-objective, .companion-checklist label)::before {
+  position: absolute;
+  pointer-events: none;
+  content: '';
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0;
+  background: radial-gradient(ellipse 80px 44px at var(--facet-x,50%) var(--facet-y,50%), #94eaff33, transparent 100%);
+  transition: opacity 145ms;
+}
+.atlas-app .prism::before {
+  background: radial-gradient(ellipse 78px 36px at var(--facet-x,50%) var(--facet-y,50%), #79e6ff45, #68b7ff14 57%, transparent),
+    radial-gradient(ellipse 50px 4px at var(--facet-x,50%) 0, #fff, transparent),
+    radial-gradient(ellipse 50px 3px at var(--facet-x,50%) 100%, #c2fcffb3, transparent);
+}
+.atlas-app :where(button:enabled:not(.atlas-switch,.atlas-tree-minimap), summary, .atlas-build-option, .planner-objective, .companion-checklist label):is(:hover,:focus-visible):not(:has(input:disabled))::before { opacity: 1; }
+
+@media (prefers-reduced-motion:no-preference) {
+  @keyframes flash-facet { to { background-position: 0 0; } }
+  @keyframes gem-wake {
+    0% { filter: brightness(1); }
+    36% { filter: brightness(1.38) drop-shadow(0 0 4px #77d6ff88); }
+    100% { filter: brightness(1.1) drop-shadow(0 0 3px #77d6ff5e); }
+  }
+  .atlas-app[data-reduce-motion='false'] .prism:enabled:is(:hover,:focus-visible)::after { animation: flash-facet 600ms ease-out both; }
+  .atlas-app[data-reduce-motion='false'] :is(.atlas-spell:hover, .atlas-build-option:hover) .gem-art { animation: gem-wake 440ms ease-out both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atlas-app .prism:active:enabled, .atlas-app .quartz:active:enabled { scale: none; }
+}
+.atlas-app[data-reduce-motion='true'] :is(.prism, .quartz):active:enabled { scale: none; }
+@media (forced-colors: active) {
+  .crystal-discharge { display: none; }
+  .atlas-app :is(.prism,.quartz) { border-color: ButtonText; text-shadow:none; }
+}

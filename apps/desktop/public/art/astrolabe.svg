@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none">
+ <defs>
+  <linearGradient id="gold" x2=".28" y2="1"><stop stop-color="#ffe9ae"/><stop offset=".45" stop-color="#dba960"/><stop offset=".75" stop-color="#ffe6ae"/><stop offset="1" stop-color="#956739"/></linearGradient>
+  <radialGradient id="azure"><stop stop-color="#c4fbff"/><stop offset="1" stop-color="#439dee"/></radialGradient>
+ </defs>
+ <g stroke="url(#gold)">
+  <circle cx="48" cy="48" r="34" stroke-width="2"/><circle cx="48" cy="48" r="29"/>
+  <circle cx="48" cy="48" r="39" stroke-dasharray="1 6.658" stroke-width="3"/>
+  <path d="M18 18 48 35 78 18 61 48 78 78 48 61 18 78 35 48Z" stroke-width="1.8"/>
+  <path d="M48 3 60 36 93 48 60 60 48 93 36 60 3 48 36 36Z" fill="#091125" stroke-width="2"/>
+ </g>
+ <path fill="url(#gold)" d="M48 1v26L38 44 9 48 37 37ZM48 95V69l10-17 29-4-28 11Z"/>
+ <path fill="url(#azure)" d="M48 29 55 48 48 67 41 48Z"/>
+ <path fill="#fff" d="M48 37 51 48 48 59 45 48Z"/>
+</svg>

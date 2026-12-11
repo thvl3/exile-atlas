@@ -1,0 +1,8 @@
+{
+  "skills": ["Spark", "Frost Bomb", "Flame Wall", "Snap", "Arc", "Orb of Storms", "Mana Remnants", "Elemental Weakness", "Mana Tempest", "Siphon Elements", "Archmage"],
+  "levelAndIntelligence": [
+    [1, 4], [3, 9], [6, 14], [10, 21], [14, 28], [18, 35], [22, 41], [26, 48],
+    [31, 57], [36, 65], [41, 74], [46, 82], [52, 92], [58, 103], [64, 113], [66, 116],
+    [72, 126], [78, 137], [84, 147], [90, 157]
+  ]
+}
