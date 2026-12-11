@@ -1,0 +1,19 @@
+{
+  "publisher": "Grinding Gear Games",
+  "source": "Path of Exile 2 Passive Skill Tree Export",
+  "documentation": "https://www.pathofexile.com/developer/docs/data#data2",
+  "repository": "https://github.com/grindinggear/poe2-skilltree-export",
+  "release": "1.0.0",
+  "commit": "73854d1d3484e99dac5a4f82f3b6e0ab9ee45c18",
+  "url": "https://raw.githubusercontent.com/grindinggear/poe2-skilltree-export/73854d1d3484e99dac5a4f82f3b6e0ab9ee45c18/data.json",
+  "sha256": "765bcfa6f95d7361d8f0dbd820a38b32fe0a02ecf616bfbac75eba4b8e0f5966",
+  "output": "data/tree.json",
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-11",
+  "outputSha256": "e67328c50d395cc79385609772092175a27d9d2adf5574fea4e4903791a08d00",
+  "license": "GGG intellectual property, official developer data export. No separate open-source license stated in the upstream repository.",
+  "validation": "SHA-256 pinned input, projected graph and route checked at ingestion and on load.",
+  "regenerate": "node tools/data-importer/import-tree.mjs [path/to/official/data.json]",
+  "scope": "Default passive tree for Sorceress using regular passive points. Node positions and IDs are unchanged; other class origins and decorative mastery icons do not connect allocation paths. Excludes ascendancy trees, unlock-gated nodes, and non-tree anointments. No artwork imported.",
+  "route": "Exile Atlas editorial Arc leveling recommendation; not part of the official export."
+}

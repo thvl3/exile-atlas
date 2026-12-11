@@ -1,0 +1,29 @@
+name: Windows desktop
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  desktop:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: apps/desktop/package-lock.json
+      - run: cargo test --locked -p atlas-core -p atlas-storage
+      - run: node --test tools/data-importer/tree.test.mjs
+      - run: npm ci
+        working-directory: apps/desktop
+      - run: npm test
+        working-directory: apps/desktop
+      - run: npm run tauri -- build --bundles nsis
+        working-directory: apps/desktop
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exile-atlas-windows-unsigned
+          if-no-files-found: error
+          path: |
+            target/release/exile-atlas.exe
+            target/release/bundle/nsis/*.exe

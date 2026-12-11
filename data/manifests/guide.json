@@ -1,0 +1,103 @@
+{
+  "version": "1.0.0",
+  "build": "Arc Stormweaver",
+  "file": "data/guide.json",
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-11",
+  "sha256": "565e701b96ea897b0f364f8add8c2a4cb2ddc09c7688a659afc2d2a84f2d2490",
+  "license": "Original guide prose. Underlying game data belongs to Grinding Gear Games; no upstream artwork or articles bundled.",
+  "validation": "Editorial source cross-check and Rust schema validation, not in-game verification.",
+  "sources": [
+    {
+      "title": "Grinding Gear Games — Content Update 1.0.0",
+      "url": "https://pathofexile2.com/news/683",
+      "use": "Primary source for Arc's Lightning Infusion bonus, Orb of Storms moving to tier 5, automatic collection from Orb of Storms and Frost Bomb, Tempest Caller's Elemental Storm changes, support changes, and the replacement of Interludes by Acts 5 and 6. Patch notes take precedence over older guides."
+    },
+    {
+      "title": "PoE2DB — skill and item records",
+      "url": "https://poe2db.tw/us/",
+      "records": [
+        "https://poe2db.tw/us/Spark",
+        "https://poe2db.tw/us/Frost_Bomb",
+        "https://poe2db.tw/us/Flame_Wall",
+        "https://poe2db.tw/us/Voltaic_Staff",
+        "https://poe2db.tw/us/Lightning_Bolt",
+        "https://poe2db.tw/us/Mana_Remnants",
+        "https://poe2db.tw/us/Arc",
+        "https://poe2db.tw/us/Orb_of_Storms",
+        "https://poe2db.tw/us/Elemental_Weakness",
+        "https://poe2db.tw/us/Mana_Tempest",
+        "https://poe2db.tw/us/Siphon_Elements",
+        "https://poe2db.tw/us/Stormweaver",
+        "https://poe2db.tw/us/Lesser_Jewellers_Orb"
+      ],
+      "use": "Skill acquisition tiers, minimum character level and Intelligence, reservation, active and item-granted effects, ascendancy notables and the third support socket."
+    },
+    {
+      "title": "PoE2DB — Uncut Support Gems and individual support records",
+      "url": "https://poe2db.tw/us/Uncut_Support_Gems",
+      "records": [
+        "https://poe2db.tw/us/Pierce_I",
+        "https://poe2db.tw/us/Rapid_Casting_I",
+        "https://poe2db.tw/us/Zenith_I",
+        "https://poe2db.tw/us/Magnified_Area_I",
+        "https://poe2db.tw/us/Prolonged_Duration_I",
+        "https://poe2db.tw/us/Overabundance_I",
+        "https://poe2db.tw/us/Unleash",
+        "https://poe2db.tw/us/Potent_Exposure",
+        "https://poe2db.tw/us/Elemental_Penetration",
+        "https://poe2db.tw/us/Harmonic_Remnants_I",
+        "https://poe2db.tw/us/Abundant_Remnants_I"
+      ],
+      "use": "Support tiers, attribute requirements, effects and supported skills. Pairings in the catalog are a curated subset, not a list of every legal pairing."
+    },
+    {
+      "title": "PoE2DB — Act 1 and Act 2 quest records",
+      "url": "https://poe2db.tw/us/Act_1",
+      "records": ["https://poe2db.tw/us/Act_2"],
+      "use": "Uncut Skill Gem rewards from Leitis, Earning Passage and the Act 2 Trail of Corruption."
+    },
+    {
+      "title": "Path of Exile GG — 1.0 campaign walkthroughs",
+      "url": "https://pathofexile.gg/campaign/",
+      "records": [
+        "https://pathofexile.gg/path-of-exile-2-act-1-walkthrough",
+        "https://pathofexile.gg/path-of-exile-2-act-2-walkthrough/",
+        "https://pathofexile.gg/path-of-exile-2-act-3-walkthrough/",
+        "https://pathofexile.gg/path-of-exile-2-act-5-walkthrough/",
+        "https://pathofexile.gg/path-of-exile-2-act-6-walkthrough/"
+      ],
+      "use": "Sources for early gems, campaign Spirit rewards, trial access, and the Act 6 route to the Ziggurat Refuge."
+    },
+    {
+      "title": "P4wnyhof — 1.0 Storm Sorceress (work in progress)",
+      "url": "https://mobalytics.gg/poe-2/profile/p4wnyhof/builds/1-0-storm-sorceress",
+      "use": "Spark through Flame Wall, the shift to Arc, complementary Exposure and curse setup, and practical Orb of Storms support combinations. This route does not require the guide's chaos or fire leveling package."
+    },
+    {
+      "title": "ConquestCapped — 1.0 Sorceress leveling, Spark Stormweaver and endgame guides",
+      "url": "https://conquestcapped.com/guides/path-of-exile-2/sorceress-leveling/",
+      "records": [
+        "https://conquestcapped.com/guides/path-of-exile-2/spark-comet-stormweaver-build/",
+        "https://conquestcapped.com/guides/path-of-exile-2/endgame/"
+      ],
+      "use": "1.0 Arc and Orb of Storms timing, Mana Tempest use, the Constant Gale option, and first-map defence and Waystone targets."
+    },
+    {
+      "title": "CFNBoost — 1.0 Sorceress build guide",
+      "url": "https://cfnboost.com/blog/path-of-exile-2/guides/poe-2-sorceress-build-guide",
+      "use": "Contemporary Arc and Orb of Storms starter plan and Stormweaver notable descriptions; the source describes the build as a plan, not a tested meta build."
+    },
+    {
+      "title": "Lexyu — Arc Sorceress or Witch Leveling Build",
+      "url": "https://www.poe-vault.com/poe2/sorceress/stormweaver/arc-leveling-guide",
+      "use": "Cross-reference for the Sorceress's starting Spark and the Arc/Orb of Storms loop. This predates 1.0: its Orb tier, infused Arc multiplier and Interlude progression are not used."
+    }
+  ],
+  "limitations": [
+    "This is an original, reference-checked route through the first Waystones, not a live-tested, speedrun, or best-in-slot guide. It does not calculate damage, gear or mana breakpoints.",
+    "Stage levels are suggested markers; a gem's listed requirements are for its lowest tier. Uncuts, support sockets, attributes and Spirit may be obtained at different times, and higher gem levels can raise requirements. Ascendancy and Atlas access are campaign milestones rather than fixed character-level gates.",
+    "Skill lists name actual skill or Spirit gems. Voltaic Staff is optional gear, Lightning Bolt and Elemental Storm are granted skills, and Lightning Infusions are a resource: they are explained in prose rather than listed as socketable gems.",
+    "The catalog only records selected, documented support-to-gem pairings. It does not validate a complete socket setup, duplicate categories, attribute totals or extra reservation. Later balance changes and hotfixes are outside this 1.0.0 snapshot."
+  ]
+}

@@ -1,0 +1,6 @@
+/target/
+/.tools/
+node_modules/
+dist/
+*.sqlite*
+/apps/desktop/src-tauri/gen/
